@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>待确认收件箱 - Maid Bot</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-container": "#67645f",
+                      "surface-bright": "#fff8f6",
+                      "on-error-container": "#93000a",
+                      "on-background": "#211a17",
+                      "secondary-fixed-dim": "#cac6bf",
+                      "inverse-on-surface": "#fdeee8",
+                      "on-secondary-fixed-variant": "#494742",
+                      "status-info": "#6C94B0",
+                      "surface-variant": "#eedfda",
+                      "ink": "#2A2520",
+                      "on-surface": "#211a17",
+                      "tertiary-fixed": "#93f2f1",
+                      "surface-container": "#faebe5",
+                      "on-primary-fixed-variant": "#733514",
+                      "error": "#ba1a1a",
+                      "status-warn": "#D9963E",
+                      "status-err": "#D4584E",
+                      "primary-fixed-dim": "#ffb694",
+                      "tertiary": "#006a69",
+                      "on-secondary-fixed": "#1d1b17",
+                      "on-error": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "status-ok": "#5AA675",
+                      "on-surface-variant": "#54433c",
+                      "secondary-container": "#e7e2db",
+                      "accent-ink": "#8C4A2C",
+                      "inverse-primary": "#ffb694",
+                      "secondary": "#615e59",
+                      "surface-tint": "#904c29",
+                      "on-primary-container": "#662c0a",
+                      "bg": "#FBF8F4",
+                      "primary-container": "#e8936a",
+                      "surface-container-high": "#f4e5e0",
+                      "on-primary-fixed": "#351000",
+                      "surface": "#FFFFFF",
+                      "on-secondary": "#ffffff",
+                      "tertiary-fixed-dim": "#76d6d5",
+                      "on-tertiary-fixed-variant": "#00504f",
+                      "border": "#E7DFD4",
+                      "primary": "#904c29",
+                      "ink-secondary": "#6B6055",
+                      "secondary-fixed": "#e7e2db",
+                      "accent-soft": "#F8E4D6",
+                      "primary-fixed": "#ffdbcc",
+                      "surface-dim": "#e6d7d2",
+                      "tertiary-container": "#56b7b6",
+                      "surface-container-low": "#fff1eb",
+                      "ink-tertiary": "#9C9082",
+                      "error-container": "#ffdad6",
+                      "background": "#fff8f6",
+                      "outline-variant": "#d9c2b8",
+                      "surface-container-highest": "#eedfda",
+                      "on-tertiary": "#ffffff",
+                      "inverse-surface": "#372f2b",
+                      "outline": "#86736b",
+                      "on-tertiary-fixed": "#002020",
+                      "on-tertiary-container": "#004545",
+                      "on-primary": "#ffffff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xxl": "32px",
+                      "xl": "24px",
+                      "base": "4px",
+                      "xs": "4px",
+                      "drawer-width": "480px",
+                      "sm": "8px",
+                      "lg": "16px",
+                      "huge": "48px",
+                      "md": "12px",
+                      "sidebar-width": "248px",
+                      "max-content-width": "1600px"
+              },
+              "fontFamily": {
+                      "mono-code": [
+                              "JetBrains Mono"
+                      ],
+                      "label-caps": [
+                              "Inter"
+                      ],
+                      "section-header": [
+                              "Inter"
+                      ],
+                      "display-metric": [
+                              "Inter"
+                      ],
+                      "caption": [
+                              "Inter"
+                      ],
+                      "body-data": [
+                              "Inter"
+                      ],
+                      "page-title": [
+                              "Inter"
+                      ],
+                      "body-main": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "mono-code": [
+                              "13px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "0.04em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "section-header": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-metric": [
+                              "28px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "caption": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-data": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "page-title": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-main": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+</head>
+<body class="bg-bg text-on-surface font-body-main antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top App Bar -->
+<header class="fixed top-0 right-0 w-full md:w-[calc(100%-248px)] h-[72px] bg-bg/80 backdrop-blur-md z-40 px-xl flex justify-between items-center transition-all duration-200">
+<div class="flex items-center gap-md">
+<!-- Mobile Menu Toggle -->
+<button aria-label="Toggle Navigation" class="md:hidden w-10 h-10 flex items-center justify-center rounded-lg hover:bg-surface-variant text-ink-secondary transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">menu</span>
+</button>
+<h1 class="font-page-title text-page-title text-on-surface">待确认收件箱</h1>
+</div>
+<div class="flex items-center gap-md">
+<button class="px-lg py-sm rounded-lg bg-surface hover:bg-surface-variant text-ink font-body-data shadow-sm border border-border transition-colors flex items-center gap-sm">
+<span class="material-symbols-outlined text-[18px]">close</span>
+                全部驳回
+            </button>
+<button class="px-lg py-sm rounded-lg bg-primary-container hover:bg-primary-fixed-dim text-on-primary-container font-body-data font-medium shadow-sm transition-colors flex items-center gap-sm">
+<span class="material-symbols-outlined text-[18px]">check</span>
+                全部批准
+            </button>
+<div class="w-[1px] h-6 bg-border mx-sm"></div>
+<button class="w-10 h-10 rounded-full bg-surface shadow-sm border border-border flex items-center justify-center text-ink-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold overflow-hidden shadow-sm">
+<img alt="Admin" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAn86F7tQXEU_97-35IJTWzP9k-9T3izPp1RgSDn2rOxbA4J0arhzDCjMmmPFUFyCGBVe3Myt9kk7334pYbA8i2rHyRrQWUm0wejSEgSmz7ps2VEkeP_K3zWWOXEO9Ad1znKx1hbVJhzb5fZLVoMNd9TJl6QT6GAkgrtNiBm4SM-sybccwukXvnrCDQZy_H6cz6mhhrpg1KkykWIC5h3YNhXx5Q-Logqy6FC20ijVyOKWcmNs7zExUSz36F0eiUuXZ7XktZDAYjOWF2"/>
+</div>
+</div>
+</header>
+<!-- Side Navigation -->
+<nav class="hidden md:flex w-[248px] h-screen fixed left-0 top-0 flex-col py-xl px-md shadow-sm bg-surface z-50">
+<div class="px-md mb-xl flex items-center gap-md">
+<div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">spa</span>
+</div>
+<div>
+<h2 class="font-page-title text-[18px] text-primary font-bold leading-tight">Maid Bot</h2>
+<p class="font-caption text-caption text-ink-secondary">Admin Console</p>
+</div>
+</div>
+<button class="w-full mb-lg px-lg py-md rounded-xl bg-surface border border-border hover:border-primary-container hover:bg-surface-container-low text-primary flex items-center justify-center gap-sm font-body-data transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined">add</span>
+            New Resource
+        </button>
+<ul class="flex-1 flex flex-col gap-sm overflow-y-auto">
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-ink-secondary hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-data">Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-primary font-bold border-r-2 border-primary bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">inbox</span>
+<span class="font-body-data">待确认收件箱</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-ink-secondary hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-body-data">Bots</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-ink-secondary hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-body-data">Tasks</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-ink-secondary hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="font-body-data">Analytics</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-ink-secondary hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-data">Settings</span>
+</a>
+</li>
+</ul>
+<ul class="mt-auto pt-lg border-t border-border flex flex-col gap-sm">
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-ink-secondary hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-body-data">Support</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-ink-secondary hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-body-data">Sign Out</span>
+</a>
+</li>
+</ul>
+</nav>
+<!-- Main Content -->
+<main class="ml-0 md:ml-[248px] pt-[72px] min-h-screen px-xl pb-xxl max-w-max-content-width mx-auto">
+<!-- Filters -->
+<div class="flex items-center gap-md mt-lg mb-xl overflow-x-auto pb-sm scrollbar-hide">
+<button class="px-lg py-sm rounded-full bg-ink text-surface font-body-data whitespace-nowrap shadow-sm transition-transform active:scale-[0.98]">全部</button>
+<button class="px-lg py-sm rounded-full bg-surface border border-border text-ink-secondary hover:bg-surface-container-low font-body-data whitespace-nowrap transition-colors">记忆草稿</button>
+<button class="px-lg py-sm rounded-full bg-surface border border-border text-ink-secondary hover:bg-surface-container-low font-body-data whitespace-nowrap transition-colors">待办确认</button>
+<button class="px-lg py-sm rounded-full bg-surface border border-border text-ink-secondary hover:bg-surface-container-low font-body-data whitespace-nowrap transition-colors">RSS批准</button>
+</div>
+<!-- Summary Strip -->
+<div class="bg-surface rounded-xl p-lg mb-xl shadow-sm border border-border/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-md">
+<div class="flex items-center gap-md">
+<div class="w-2 h-8 rounded-full bg-[#D9963E]"></div>
+<div>
+<h3 class="font-section-header text-section-header text-[#D9963E]">待你处理 6 条</h3>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-lg font-caption text-caption text-ink-secondary">
+<div class="flex items-center gap-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+                    记忆草稿 2
+                </div>
+<div class="flex items-center gap-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-status-info"></span>
+                    待办确认 2
+                </div>
+<div class="flex items-center gap-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-status-ok"></span>
+                    RSS批准 2
+                </div>
+</div>
+</div>
+<!-- Main Queue -->
+<div class="flex flex-col gap-lg">
+<!-- Card 1 -->
+<div class="bg-surface rounded-xl p-lg shadow-sm border border-border/50 hover:shadow-md transition-shadow group relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary-container/20 group-hover:bg-primary-container transition-colors"></div>
+<div class="flex flex-col md:flex-row justify-between gap-lg ml-sm">
+<div class="flex-1">
+<div class="flex items-center gap-sm mb-md">
+<span class="inline-flex items-center px-2 py-1 rounded bg-[#D9963E]/10 text-[#D9963E] font-label-caps text-label-caps">记忆草稿</span>
+</div>
+<h4 class="font-body-data text-[16px] text-ink font-medium mb-sm leading-snug">
+                            记忆草稿：我习惯用 Asia/Shanghai 时区
+                        </h4>
+<p class="font-body-main text-body-main text-ink-secondary mb-md line-clamp-2">
+                            用户在对话中提到其常用时区为 Asia/Shanghai，建议将其保存至长期记忆，以便后续安排日程时使用。
+                        </p>
+<div class="flex items-center gap-md font-mono-code text-mono-code text-ink-tertiary">
+<span>memory_draft</span>
+<span class="w-1 h-1 rounded-full bg-border"></span>
+<span>admin</span>
+<span class="w-1 h-1 rounded-full bg-border"></span>
+<span>10:42</span>
+</div>
+</div>
+<div class="flex md:flex-col items-center md:items-end justify-end gap-sm shrink-0">
+<button class="px-md py-sm rounded-lg bg-surface border border-border hover:bg-surface-variant text-ink-secondary font-body-data transition-colors">
+                            详情
+                        </button>
+<button class="px-md py-sm rounded-lg bg-surface border border-border hover:bg-error-container hover:text-error hover:border-error-container text-ink-secondary font-body-data transition-colors">
+                            驳回
+                        </button>
+<button class="px-md py-sm rounded-lg bg-primary-container hover:bg-primary-fixed-dim text-on-primary-container font-body-data font-medium transition-colors">
+                            批准
+                        </button>
+</div>
+</div>
+</div>
+<!-- Card 2 (High Risk) -->
+<div class="bg-surface rounded-xl p-lg shadow-sm border border-status-err/30 hover:shadow-md transition-shadow group relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-status-err"></div>
+<div class="flex flex-col md:flex-row justify-between gap-lg ml-sm">
+<div class="flex-1">
+<div class="flex items-center gap-sm mb-md">
+<span class="inline-flex items-center px-2 py-1 rounded bg-status-info/10 text-status-info font-label-caps text-label-caps">待办确认</span>
+<span class="flex items-center gap-xs text-status-err font-caption text-caption">
+<span class="w-2 h-2 rounded-full bg-status-err animate-pulse"></span>
+                                高风险
+                            </span>
+</div>
+<h4 class="font-body-data text-[16px] text-ink font-medium mb-sm leading-snug">
+                            高风险待办：删除旧日志目录
+                        </h4>
+<p class="font-body-main text-body-main text-ink-secondary mb-md line-clamp-2">
+                            计划执行系统清理任务，将删除 /var/log/old_archives 下所有超过 30 天的日志文件。此操作不可逆。
+                        </p>
+<div class="flex items-center gap-md font-mono-code text-mono-code text-ink-tertiary">
+<span>todo_confirm</span>
+<span class="w-1 h-1 rounded-full bg-border"></span>
+<span>system</span>
+<span class="w-1 h-1 rounded-full bg-border"></span>
+<span>10:15</span>
+</div>
+</div>
+<div class="flex md:flex-col items-center md:items-end justify-end gap-sm shrink-0">
+<button class="px-md py-sm rounded-lg bg-surface border border-border hover:bg-surface-variant text-ink-secondary font-body-data transition-colors">
+                            详情
+                        </button>
+<button class="px-md py-sm rounded-lg bg-surface border border-border hover:bg-error-container hover:text-error hover:border-error-container text-ink-secondary font-body-data transition-colors">
+                            驳回
+                        </button>
+<button class="px-md py-sm rounded-lg bg-primary-container hover:bg-primary-fixed-dim text-on-primary-container font-body-data font-medium transition-colors">
+                            批准
+                        </button>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface rounded-xl p-lg shadow-sm border border-border/50 hover:shadow-md transition-shadow group relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-status-ok/20 group-hover:bg-status-ok transition-colors"></div>
+<div class="flex flex-col md:flex-row justify-between gap-lg ml-sm">
+<div class="flex-1">
+<div class="flex items-center gap-sm mb-md">
+<span class="inline-flex items-center px-2 py-1 rounded bg-status-ok/10 text-status-ok font-label-caps text-label-caps">RSS批准</span>
+</div>
+<h4 class="font-body-data text-[16px] text-ink font-medium mb-sm leading-snug">
+                            RSS 订阅批准：示例源 feed.xml
+                        </h4>
+<p class="font-body-main text-body-main text-ink-secondary mb-md line-clamp-2">
+                            用户 user_a 请求添加新的 RSS 订阅源 https://example.com/feed.xml。该源包含每日更新的技术文章。
+                        </p>
+<div class="flex items-center gap-md font-mono-code text-mono-code text-ink-tertiary">
+<span>rss_approval</span>
+<span class="w-1 h-1 rounded-full bg-border"></span>
+<span>user_a</span>
+<span class="w-1 h-1 rounded-full bg-border"></span>
+<span>09:30</span>
+</div>
+</div>
+<div class="flex md:flex-col items-center md:items-end justify-end gap-sm shrink-0">
+<button class="px-md py-sm rounded-lg bg-surface border border-border hover:bg-surface-variant text-ink-secondary font-body-data transition-colors">
+                            详情
+                        </button>
+<button class="px-md py-sm rounded-lg bg-surface border border-border hover:bg-error-container hover:text-error hover:border-error-container text-ink-secondary font-body-data transition-colors">
+                            驳回
+                        </button>
+<button class="px-md py-sm rounded-lg bg-primary-container hover:bg-primary-fixed-dim text-on-primary-container font-body-data font-medium transition-colors">
+                            批准
+                        </button>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface rounded-xl p-lg shadow-sm border border-border/50 hover:shadow-md transition-shadow group relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary-container/20 group-hover:bg-primary-container transition-colors"></div>
+<div class="flex flex-col md:flex-row justify-between gap-lg ml-sm">
+<div class="flex-1">
+<div class="flex items-center gap-sm mb-md">
+<span class="inline-flex items-center px-2 py-1 rounded bg-[#D9963E]/10 text-[#D9963E] font-label-caps text-label-caps">记忆草稿</span>
+</div>
+<h4 class="font-body-data text-[16px] text-ink font-medium mb-sm leading-snug">
+                            记忆草稿：关于明天的日程安排
+                        </h4>
+<p class="font-body-main text-body-main text-ink-secondary mb-md line-clamp-2">
+                            提到明天下午2点有重要的跨部门会议，需要提前准备会议纪要模板。
+                        </p>
+<div class="flex items-center gap-md font-mono-code text-mono-code text-ink-tertiary">
+<span>memory_draft</span>
+<span class="w-1 h-1 rounded-full bg-border"></span>
+<span>admin</span>
+<span class="w-1 h-1 rounded-full bg-border"></span>
+<span>09:05</span>
+</div>
+</div>
+<div class="flex md:flex-col items-center md:items-end justify-end gap-sm shrink-0">
+<button class="px-md py-sm rounded-lg bg-surface border border-border hover:bg-surface-variant text-ink-secondary font-body-data transition-colors">
+                            详情
+                        </button>
+<button class="px-md py-sm rounded-lg bg-surface border border-border hover:bg-error-container hover:text-error hover:border-error-container text-ink-secondary font-body-data transition-colors">
+                            驳回
+                        </button>
+<button class="px-md py-sm rounded-lg bg-primary-container hover:bg-primary-fixed-dim text-on-primary-container font-body-data font-medium transition-colors">
+                            批准
+                        </button>
+</div>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="bg-surface rounded-xl p-lg shadow-sm border border-border/50 hover:shadow-md transition-shadow group relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-status-info/20 group-hover:bg-status-info transition-colors"></div>
+<div class="flex flex-col md:flex-row justify-between gap-lg ml-sm">
+<div class="flex-1">
+<div class="flex items-center gap-sm mb-md">
+<span class="inline-flex items-center px-2 py-1 rounded bg-status-info/10 text-status-info font-label-caps text-label-caps">待办确认</span>
+</div>
+<h4 class="font-body-data text-[16px] text-ink font-medium mb-sm leading-snug">
+                            待办确认：重启测试服务器
+                        </h4>
+<p class="font-body-main text-body-main text-ink-secondary mb-md line-clamp-2">
+                            开发环境部署完成，需要重启测试服务器应用新的配置更改。预计耗时 2 分钟。
+                        </p>
+<div class="flex items-center gap-md font-mono-code text-mono-code text-ink-tertiary">
+<span>todo_confirm</span>
+<span class="w-1 h-1 rounded-full bg-border"></span>
+<span>dev</span>
+<span class="w-1 h-1 rounded-full bg-border"></span>
+<span>08:50</span>
+</div>
+</div>
+<div class="flex md:flex-col items-center md:items-end justify-end gap-sm shrink-0">
+<button class="px-md py-sm rounded-lg bg-surface border border-border hover:bg-surface-variant text-ink-secondary font-body-data transition-colors">
+                            详情
+                        </button>
+<button class="px-md py-sm rounded-lg bg-surface border border-border hover:bg-error-container hover:text-error hover:border-error-container text-ink-secondary font-body-data transition-colors">
+                            驳回
+                        </button>
+<button class="px-md py-sm rounded-lg bg-primary-container hover:bg-primary-fixed-dim text-on-primary-container font-body-data font-medium transition-colors">
+                            批准
+                        </button>
+</div>
+</div>
+</div>
+<!-- Card 6 -->
+<div class="bg-surface rounded-xl p-lg shadow-sm border border-border/50 hover:shadow-md transition-shadow group relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-status-ok/20 group-hover:bg-status-ok transition-colors"></div>
+<div class="flex flex-col md:flex-row justify-between gap-lg ml-sm">
+<div class="flex-1">
+<div class="flex items-center gap-sm mb-md">
+<span class="inline-flex items-center px-2 py-1 rounded bg-status-ok/10 text-status-ok font-label-caps text-label-caps">RSS批准</span>
+</div>
+<h4 class="font-body-data text-[16px] text-ink font-medium mb-sm leading-snug">
+                            RSS 订阅批准：技术周刊 feed.xml
+                        </h4>
+<p class="font-body-main text-body-main text-ink-secondary mb-md line-clamp-2">
+                            用户 user_b 请求添加技术周刊源，用于团队内部分享前沿技术动态。
+                        </p>
+<div class="flex items-center gap-md font-mono-code text-mono-code text-ink-tertiary">
+<span>rss_approval</span>
+<span class="w-1 h-1 rounded-full bg-border"></span>
+<span>user_b</span>
+<span class="w-1 h-1 rounded-full bg-border"></span>
+<span>08:00</span>
+</div>
+</div>
+<div class="flex md:flex-col items-center md:items-end justify-end gap-sm shrink-0">
+<button class="px-md py-sm rounded-lg bg-surface border border-border hover:bg-surface-variant text-ink-secondary font-body-data transition-colors">
+                            详情
+                        </button>
+<button class="px-md py-sm rounded-lg bg-surface border border-border hover:bg-error-container hover:text-error hover:border-error-container text-ink-secondary font-body-data transition-colors">
+                            驳回
+                        </button>
+<button class="px-md py-sm rounded-lg bg-primary-container hover:bg-primary-fixed-dim text-on-primary-container font-body-data font-medium transition-colors">
+                            批准
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

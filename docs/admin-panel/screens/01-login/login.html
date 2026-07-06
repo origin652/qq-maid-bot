@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>小女仆 · Console</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#86736b",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-container": "#004545",
+                        "on-tertiary-fixed": "#002020",
+                        "surface-container-highest": "#eedfda",
+                        "inverse-surface": "#372f2b",
+                        "on-tertiary": "#ffffff",
+                        "ink-tertiary": "#9C9082",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#d9c2b8",
+                        "background": "#fff8f6",
+                        "accent-soft": "#F8E4D6",
+                        "primary-fixed": "#ffdbcc",
+                        "tertiary-container": "#56b7b6",
+                        "surface-container-low": "#fff1eb",
+                        "surface-dim": "#e6d7d2",
+                        "primary": "#904c29",
+                        "border": "#E7DFD4",
+                        "ink-secondary": "#6B6055",
+                        "secondary-fixed": "#e7e2db",
+                        "on-primary-fixed": "#351000",
+                        "on-secondary": "#ffffff",
+                        "surface": "#FFFFFF",
+                        "on-tertiary-fixed-variant": "#00504f",
+                        "tertiary-fixed-dim": "#76d6d5",
+                        "primary-container": "#e8936a",
+                        "surface-container-high": "#f4e5e0",
+                        "secondary": "#615e59",
+                        "inverse-primary": "#ffb694",
+                        "on-primary-container": "#662c0a",
+                        "bg": "#FBF8F4",
+                        "surface-tint": "#904c29",
+                        "status-ok": "#5AA675",
+                        "on-surface-variant": "#54433c",
+                        "secondary-container": "#e7e2db",
+                        "accent-ink": "#8C4A2C",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary": "#006a69",
+                        "on-secondary-fixed": "#1d1b17",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed-variant": "#733514",
+                        "status-warn": "#D9963E",
+                        "status-err": "#D4584E",
+                        "primary-fixed-dim": "#ffb694",
+                        "ink": "#2A2520",
+                        "surface-container": "#faebe5",
+                        "tertiary-fixed": "#93f2f1",
+                        "on-surface": "#211a17",
+                        "secondary-fixed-dim": "#cac6bf",
+                        "inverse-on-surface": "#fdeee8",
+                        "on-background": "#211a17",
+                        "on-secondary-fixed-variant": "#494742",
+                        "status-info": "#6C94B0",
+                        "surface-variant": "#eedfda",
+                        "on-secondary-container": "#67645f",
+                        "surface-bright": "#fff8f6",
+                        "on-error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "max-content-width": "1600px",
+                        "sidebar-width": "248px",
+                        "lg": "16px",
+                        "huge": "48px",
+                        "md": "12px",
+                        "xs": "4px",
+                        "drawer-width": "480px",
+                        "sm": "8px",
+                        "xxl": "32px",
+                        "base": "4px",
+                        "xl": "24px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Inter"],
+                        "mono-code": ["JetBrains Mono"],
+                        "section-header": ["Inter"],
+                        "caption": ["Inter"],
+                        "display-metric": ["Inter"],
+                        "body-main": ["Inter"],
+                        "body-data": ["Inter"],
+                        "page-title": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", { "lineHeight": "1.2", "letterSpacing": "0.04em", "fontWeight": "600" }],
+                        "mono-code": ["13px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "section-header": ["16px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "caption": ["12px", { "lineHeight": "1.4", "fontWeight": "400" }],
+                        "display-metric": ["28px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "body-main": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-data": ["14px", { "lineHeight": "1.5", "fontWeight": "500" }],
+                        "page-title": ["24px", { "lineHeight": "1.2", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-bg min-h-screen flex items-center justify-center p-xl font-body-main text-ink">
+<main class="w-full max-w-[440px] bg-surface rounded-[16px] shadow-sm p-[40px] border border-border">
+<header class="flex flex-col items-center mb-xxl text-center">
+<img alt="Maid Bot Console Mark" class="w-16 h-16 mb-lg rounded-md object-contain" src="https://lh3.googleusercontent.com/aida/AP1WRLv-HNZxmXVqWmTF9WoqslVaJ-3UfSmOLj-GTo_AL25pXiy4og1danr6G5N14_Ag8AKgwwF2dkBjbW_aCQWbhpwWi0CjtXiaAnXgPAQkJeVdJpKlzYpJ8xRcUZqIHqj3LhUekWLt2bYxkPz12neSzLT60eAs_-Qax5xYueYb2hrb4k4IH0baeiqbNFqUyqTu3bwNkzzO9yx7lMzVlSvc_i4SQfmuFSb6PYSHVztvJEEt1_5bHCQu-23Lj9wk"/>
+<h1 class="font-page-title text-page-title text-ink mb-sm">小女仆 · Console</h1>
+<p class="font-body-main text-body-main text-ink-secondary">把管家钥匙交给我就好啦～</p>
+</header>
+<form class="space-y-xl" id="login-form">
+<div class="space-y-sm relative">
+<label class="block font-label-caps text-label-caps text-ink-secondary uppercase" for="admin-token">
+                    管理 Token
+                </label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-xl px-lg py-md font-mono-code text-mono-code text-ink placeholder:text-ink-tertiary focus:outline-none focus:ring-2 focus:ring-accent-soft focus:border-primary-container transition-all duration-200" id="admin-token" name="admin-token" placeholder="请输入您的专属 Token" type="password"/>
+<button aria-label="Toggle password visibility" class="absolute right-md top-1/2 -translate-y-1/2 text-ink-tertiary hover:text-ink-secondary transition-colors p-sm rounded-md hover:bg-surface-container-low" id="toggle-password" type="button">
+<span class="material-symbols-outlined text-[20px]" id="toggle-icon">visibility_off</span>
+</button>
+</div>
+<p class="hidden font-caption text-caption text-status-err mt-xs transition-opacity duration-200 opacity-0" id="error-message">
+                    Token 不对哦，再看看？
+                </p>
+</div>
+<button class="w-full bg-primary-container hover:bg-surface-tint text-[#FFF8F0] font-body-data text-body-data rounded-xl py-md px-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent-soft focus:ring-offset-surface active:scale-[0.98] flex items-center justify-center gap-sm" type="submit">
+                进入控制台
+                <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</form>
+<footer class="mt-lg text-center">
+<p class="font-caption text-caption text-ink-tertiary">
+                逗号分隔可填多 Token？不，单管理员模式，只认一个。
+            </p>
+</footer>
+</main>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const toggleBtn = document.getElementById('toggle-password');
+            const tokenInput = document.getElementById('admin-token');
+            const toggleIcon = document.getElementById('toggle-icon');
+            const loginForm = document.getElementById('login-form');
+            const errorMessage = document.getElementById('error-message');
+
+            toggleBtn.addEventListener('click', () => {
+                const type = tokenInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                tokenInput.setAttribute('type', type);
+                toggleIcon.textContent = type === 'password' ? 'visibility_off' : 'visibility';
+            });
+
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const token = tokenInput.value.trim();
+                
+                if (!token || token !== 'demo') {
+                    errorMessage.classList.remove('hidden');
+                    // Small delay to allow display:block to render before transitioning opacity
+                    setTimeout(() => {
+                        errorMessage.classList.remove('opacity-0');
+                    }, 10);
+                    tokenInput.classList.add('border-status-err', 'focus:border-status-err', 'focus:ring-error-container');
+                    tokenInput.classList.remove('border-outline-variant', 'focus:border-primary-container', 'focus:ring-accent-soft');
+                } else {
+                    errorMessage.classList.add('opacity-0');
+                    setTimeout(() => {
+                        errorMessage.classList.add('hidden');
+                    }, 200);
+                    tokenInput.classList.remove('border-status-err', 'focus:border-status-err', 'focus:ring-error-container');
+                    tokenInput.classList.add('border-outline-variant', 'focus:border-primary-container', 'focus:ring-accent-soft');
+                    // Add success interaction here if needed
+                }
+            });
+
+            tokenInput.addEventListener('input', () => {
+                if (!errorMessage.classList.contains('hidden')) {
+                    errorMessage.classList.add('opacity-0');
+                    setTimeout(() => {
+                        errorMessage.classList.add('hidden');
+                    }, 200);
+                    tokenInput.classList.remove('border-status-err', 'focus:border-status-err', 'focus:ring-error-container');
+                    tokenInput.classList.add('border-outline-variant', 'focus:border-primary-container', 'focus:ring-accent-soft');
+                }
+            });
+        });
+    </script>
+</body></html>

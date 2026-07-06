@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>小女仆 · Console - 会话 (Sessions)</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-fixed": "#351000",
+                      "primary": "#904c29",
+                      "error": "#ba1a1a",
+                      "secondary-fixed": "#e7e2db",
+                      "outline-variant": "#d9c2b8",
+                      "on-tertiary-fixed": "#002020",
+                      "status-warn": "#D9963E",
+                      "surface-container-highest": "#eedfda",
+                      "secondary-fixed-dim": "#cac6bf",
+                      "primary-fixed": "#ffdbcc",
+                      "tertiary-container": "#56b7b6",
+                      "on-tertiary": "#ffffff",
+                      "on-tertiary-container": "#004545",
+                      "accent-ink": "#8C4A2C",
+                      "on-background": "#211a17",
+                      "inverse-surface": "#372f2b",
+                      "secondary-container": "#e7e2db",
+                      "tertiary-fixed": "#93f2f1",
+                      "on-secondary-container": "#67645f",
+                      "ink": "#2A2520",
+                      "surface": "#FFFFFF",
+                      "secondary": "#615e59",
+                      "border": "#E7DFD4",
+                      "primary-container": "#e8936a",
+                      "on-primary-fixed-variant": "#733514",
+                      "surface-container": "#faebe5",
+                      "on-secondary-fixed-variant": "#494742",
+                      "on-error": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "bg": "#FBF8F4",
+                      "error-container": "#ffdad6",
+                      "surface-container-lowest": "#ffffff",
+                      "status-info": "#6C94B0",
+                      "on-surface": "#211a17",
+                      "outline": "#86736b",
+                      "surface-dim": "#e6d7d2",
+                      "tertiary": "#006a69",
+                      "on-secondary": "#ffffff",
+                      "background": "#fff8f6",
+                      "tertiary-fixed-dim": "#76d6d5",
+                      "on-tertiary-fixed-variant": "#00504f",
+                      "on-secondary-fixed": "#1d1b17",
+                      "ink-tertiary": "#9C9082",
+                      "surface-tint": "#904c29",
+                      "status-err": "#D4584E",
+                      "ink-secondary": "#6B6055",
+                      "surface-bright": "#fff8f6",
+                      "inverse-primary": "#ffb694",
+                      "inverse-on-surface": "#fdeee8",
+                      "surface-container-low": "#fff1eb",
+                      "status-ok": "#5AA675",
+                      "on-error-container": "#93000a",
+                      "on-surface-variant": "#54433c",
+                      "surface-variant": "#eedfda",
+                      "on-primary-container": "#662c0a",
+                      "accent-soft": "#F8E4D6",
+                      "surface-container-high": "#f4e5e0",
+                      "primary-fixed-dim": "#ffb694"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "sm": "8px",
+                      "huge": "48px",
+                      "xl": "24px",
+                      "max-content-width": "1600px",
+                      "xs": "4px",
+                      "drawer-width": "480px",
+                      "sidebar-width": "248px",
+                      "lg": "16px",
+                      "base": "4px",
+                      "xxl": "32px",
+                      "md": "12px"
+              },
+              "fontFamily": {
+                      "page-title": ["Inter"],
+                      "label-caps": ["Inter"],
+                      "caption": ["Inter"],
+                      "section-header": ["Inter"],
+                      "mono-code": ["JetBrains Mono"],
+                      "body-main": ["Inter"],
+                      "display-metric": ["Inter"],
+                      "body-data": ["Inter"]
+              },
+              "fontSize": {
+                      "page-title": ["24px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                      "label-caps": ["12px", { "lineHeight": "1.2", "letterSpacing": "0.04em", "fontWeight": "600" }],
+                      "caption": ["12px", { "lineHeight": "1.4", "fontWeight": "400" }],
+                      "section-header": ["16px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                      "mono-code": ["13px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                      "body-main": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                      "display-metric": ["28px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                      "body-data": ["14px", { "lineHeight": "1.5", "fontWeight": "500" }]
+              }
+            },
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+           font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 24; 
+        }
+        
+        .table-row-hover:hover .row-actions {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-bg text-ink font-body-main antialiased selection:bg-accent-soft selection:text-accent-ink overflow-hidden h-screen w-full flex">
+<!-- Left Sidebar -->
+<aside class="w-sidebar-width h-screen fixed left-0 top-0 bg-bg dark:bg-on-surface shadow-sm z-20 flex flex-col p-lg overflow-y-auto border-r border-border">
+<!-- Header -->
+<div class="flex items-center gap-md mb-xxl px-sm">
+<img alt="Maid Bot Logo" class="w-8 h-8 rounded-lg object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLv-HNZxmXVqWmTF9WoqslVaJ-3UfSmOLj-GTo_AL25pXiy4og1danr6G5N14_Ag8AKgwwF2dkBjbW_aCQWbhpwWi0CjtXiaAnXgPAQkJeVdJpKlzYpJ8xRcUZqIHqj3LhUekWLt2bYxkPz12neSzLT60eAs_-Qax5xYueYb2hrb4k4IH0baeiqbNFqUyqTu3bwNkzzO9yx7lMzVlSvc_i4SQfmuFSb6PYSHVztvJEEt1_5bHCQu-23Lj9wk"/>
+<div>
+<h1 class="font-page-title text-page-title text-accent-ink dark:text-inverse-primary">Maid Bot</h1>
+<p class="font-caption text-caption text-ink-secondary">Gentle Assistant</p>
+</div>
+</div>
+<!-- CTA -->
+<button class="w-full flex items-center justify-center gap-sm bg-primary-container text-on-primary-container font-section-header text-section-header rounded-lg py-md mb-xl hover:bg-primary hover:text-on-primary transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined">add</span>
+            Add Resource
+        </button>
+<!-- Main Navigation -->
+<nav class="flex-1 space-y-xs">
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-ink-secondary hover:bg-secondary-container transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-ink-secondary hover:bg-secondary-container transition-colors" href="#">
+<span class="material-symbols-outlined">inbox</span>
+                Inbox
+            </a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-ink-secondary hover:bg-secondary-container transition-colors" href="#">
+<span class="material-symbols-outlined">checklist</span>
+                Todos
+            </a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-ink-secondary hover:bg-secondary-container transition-colors" href="#">
+<span class="material-symbols-outlined">memory</span>
+                Memories
+            </a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-ink-secondary hover:bg-secondary-container transition-colors" href="#">
+<span class="material-symbols-outlined">rss_feed</span>
+                RSS
+            </a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg bg-accent-soft text-accent-ink font-bold transition-colors" href="#">
+<span class="material-symbols-outlined icon-fill">history</span>
+                Sessions
+            </a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-ink-secondary hover:bg-secondary-container transition-colors" href="#">
+<span class="material-symbols-outlined">psychology</span>
+                Models
+            </a>
+</nav>
+<!-- Footer Navigation -->
+<div class="mt-auto pt-xl space-y-xs border-t border-border">
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-ink-secondary hover:bg-secondary-container transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-ink-secondary hover:bg-secondary-container transition-colors" href="#">
+<span class="material-symbols-outlined">monitor_heart</span>
+                Health Status
+            </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-sidebar-width flex-1 flex flex-col h-screen overflow-hidden bg-bg relative z-10">
+<!-- Top App Bar -->
+<header class="h-16 shrink-0 flex justify-between items-center px-xl py-md bg-bg z-10 sticky top-0 border-b border-border">
+<h2 class="font-section-header text-section-header text-ink">会话 (Sessions)</h2>
+<div class="flex items-center gap-md">
+<!-- Search -->
+<div class="relative">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-ink-secondary text-sm">search</span>
+<input class="pl-xl pr-md py-xs rounded-lg border-outline-variant bg-surface text-ink font-body-main text-body-main focus:ring-1 focus:ring-primary focus:border-primary w-64 placeholder:text-ink-secondary" placeholder="搜索会话..." type="text"/>
+</div>
+<!-- Filter -->
+<select class="rounded-lg border-outline-variant bg-surface text-ink font-body-main text-body-main py-xs pl-md pr-xl focus:ring-1 focus:ring-primary focus:border-primary appearance-none cursor-pointer">
+<option>按作用域筛选</option>
+<option>Group</option>
+<option>Private</option>
+</select>
+<!-- Secondary Action -->
+<button class="flex items-center gap-xs px-md py-xs rounded-lg border border-outline-variant text-ink hover:bg-surface-container-high transition-colors font-body-data">
+<span class="material-symbols-outlined text-[18px]">cleaning_services</span>
+                    清理旧上下文
+                </button>
+</div>
+</header>
+<!-- Canvas -->
+<div class="flex-1 overflow-y-auto p-xl">
+<div class="max-w-[max-content-width] mx-auto space-y-md">
+<!-- Data Table Container -->
+<div class="bg-surface rounded-xl border border-border overflow-hidden shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-lowest border-b border-border">
+<tr>
+<th class="py-sm px-md font-label-caps text-label-caps text-ink-secondary uppercase">作用域 (Scope)</th>
+<th class="py-sm px-md font-label-caps text-label-caps text-ink-secondary uppercase">所属 (Owner)</th>
+<th class="py-sm px-md font-label-caps text-label-caps text-ink-secondary uppercase">最近活跃 (Last Active)</th>
+<th class="py-sm px-md font-label-caps text-label-caps text-ink-secondary uppercase text-right">消息数</th>
+<th class="py-sm px-md font-label-caps text-label-caps text-ink-secondary uppercase text-right">上下文</th>
+<th class="py-sm px-md font-label-caps text-label-caps text-ink-secondary uppercase">模型 (Model)</th>
+<th class="py-sm px-md font-label-caps text-label-caps text-ink-secondary uppercase w-48 text-right">操作</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border">
+<!-- Row 1 (Active/Selected visual indication via drawer later, but normal row here) -->
+<tr class="table-row-hover hover:bg-surface-container-low transition-colors group">
+<td class="py-sm px-md font-mono-code text-mono-code text-ink">group_782</td>
+<td class="py-sm px-md font-mono-code text-mono-code text-ink-secondary">user_291</td>
+<td class="py-sm px-md font-mono-code text-mono-code text-ink-secondary">2023-10-27 14:20</td>
+<td class="py-sm px-md font-body-data text-body-data text-ink text-right">142</td>
+<td class="py-sm px-md font-body-data text-body-data text-ink text-right">12</td>
+<td class="py-sm px-md font-mono-code text-mono-code text-ink-secondary">deepseek-chat</td>
+<td class="py-sm px-md text-right relative">
+<div class="row-actions opacity-0 transition-opacity flex justify-end gap-xs">
+<button class="text-primary hover:text-accent-ink text-sm font-body-data px-xs">查看</button>
+<button class="text-ink-secondary hover:text-ink text-sm font-body-data px-xs">压缩</button>
+<button class="text-status-warn hover:text-ink text-sm font-body-data px-xs">重置</button>
+<button class="text-status-err hover:text-error text-sm font-body-data px-xs">删除</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="table-row-hover hover:bg-surface-container-low transition-colors">
+<td class="py-sm px-md font-mono-code text-mono-code text-ink">private_104</td>
+<td class="py-sm px-md font-mono-code text-mono-code text-ink-secondary">user_883</td>
+<td class="py-sm px-md font-mono-code text-mono-code text-ink-secondary">2023-10-27 13:45</td>
+<td class="py-sm px-md font-body-data text-body-data text-ink text-right">89</td>
+<td class="py-sm px-md font-body-data text-body-data text-ink text-right">5</td>
+<td class="py-sm px-md font-mono-code text-mono-code text-ink-secondary">gpt-4-turbo</td>
+<td class="py-sm px-md text-right relative">
+<div class="row-actions opacity-0 transition-opacity flex justify-end gap-xs">
+<button class="text-primary hover:text-accent-ink text-sm font-body-data px-xs">查看</button>
+<button class="text-ink-secondary hover:text-ink text-sm font-body-data px-xs">压缩</button>
+<button class="text-status-warn hover:text-ink text-sm font-body-data px-xs">重置</button>
+<button class="text-status-err hover:text-error text-sm font-body-data px-xs">删除</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="table-row-hover hover:bg-surface-container-low transition-colors">
+<td class="py-sm px-md font-mono-code text-mono-code text-ink">group_992</td>
+<td class="py-sm px-md font-mono-code text-mono-code text-ink-secondary">user_112</td>
+<td class="py-sm px-md font-mono-code text-mono-code text-ink-secondary">2023-10-27 11:10</td>
+<td class="py-sm px-md font-body-data text-body-data text-ink text-right">304</td>
+<td class="py-sm px-md font-body-data text-body-data text-ink text-right">24</td>
+<td class="py-sm px-md font-mono-code text-mono-code text-ink-secondary">claude-3-sonnet</td>
+<td class="py-sm px-md text-right relative">
+<div class="row-actions opacity-0 transition-opacity flex justify-end gap-xs">
+<button class="text-primary hover:text-accent-ink text-sm font-body-data px-xs">查看</button>
+<button class="text-ink-secondary hover:text-ink text-sm font-body-data px-xs">压缩</button>
+<button class="text-status-warn hover:text-ink text-sm font-body-data px-xs">重置</button>
+<button class="text-status-err hover:text-error text-sm font-body-data px-xs">删除</button>
+</div>
+</td>
+</tr>
+<!-- Row 4-10 (Placeholder for volume) -->
+<tr class="table-row-hover hover:bg-surface-container-low transition-colors"><td class="py-sm px-md font-mono-code text-mono-code text-ink">group_441</td><td class="py-sm px-md font-mono-code text-mono-code text-ink-secondary">user_441</td><td class="py-sm px-md font-mono-code text-mono-code text-ink-secondary">2023-10-26 18:22</td><td class="py-sm px-md font-body-data text-body-data text-ink text-right">45</td><td class="py-sm px-md font-body-data text-body-data text-ink text-right">8</td><td class="py-sm px-md font-mono-code text-mono-code text-ink-secondary">deepseek-chat</td><td class="py-sm px-md text-right relative"><div class="row-actions opacity-0 transition-opacity flex justify-end gap-xs"><button class="text-primary hover:text-accent-ink text-sm font-body-data px-xs">查看</button><button class="text-ink-secondary hover:text-ink text-sm font-body-data px-xs">压缩</button><button class="text-status-warn hover:text-ink text-sm font-body-data px-xs">重置</button><button class="text-status-err hover:text-error text-sm font-body-data px-xs">删除</button></div></td></tr>
+<tr class="table-row-hover hover:bg-surface-container-low transition-colors"><td class="py-sm px-md font-mono-code text-mono-code text-ink">private_771</td><td class="py-sm px-md font-mono-code text-mono-code text-ink-secondary">user_901</td><td class="py-sm px-md font-mono-code text-mono-code text-ink-secondary">2023-10-26 14:05</td><td class="py-sm px-md font-body-data text-body-data text-ink text-right">12</td><td class="py-sm px-md font-body-data text-body-data text-ink text-right">2</td><td class="py-sm px-md font-mono-code text-mono-code text-ink-secondary">gpt-4-turbo</td><td class="py-sm px-md text-right relative"><div class="row-actions opacity-0 transition-opacity flex justify-end gap-xs"><button class="text-primary hover:text-accent-ink text-sm font-body-data px-xs">查看</button><button class="text-ink-secondary hover:text-ink text-sm font-body-data px-xs">压缩</button><button class="text-status-warn hover:text-ink text-sm font-body-data px-xs">重置</button><button class="text-status-err hover:text-error text-sm font-body-data px-xs">删除</button></div></td></tr>
+<tr class="table-row-hover hover:bg-surface-container-low transition-colors"><td class="py-sm px-md font-mono-code text-mono-code text-ink">group_102</td><td class="py-sm px-md font-mono-code text-mono-code text-ink-secondary">user_332</td><td class="py-sm px-md font-mono-code text-mono-code text-ink-secondary">2023-10-26 09:15</td><td class="py-sm px-md font-body-data text-body-data text-ink text-right">512</td><td class="py-sm px-md font-body-data text-body-data text-ink text-right">30</td><td class="py-sm px-md font-mono-code text-mono-code text-ink-secondary">deepseek-chat</td><td class="py-sm px-md text-right relative"><div class="row-actions opacity-0 transition-opacity flex justify-end gap-xs"><button class="text-primary hover:text-accent-ink text-sm font-body-data px-xs">查看</button><button class="text-ink-secondary hover:text-ink text-sm font-body-data px-xs">压缩</button><button class="text-status-warn hover:text-ink text-sm font-body-data px-xs">重置</button><button class="text-status-err hover:text-error text-sm font-body-data px-xs">删除</button></div></td></tr>
+<tr class="table-row-hover hover:bg-surface-container-low transition-colors"><td class="py-sm px-md font-mono-code text-mono-code text-ink">private_884</td><td class="py-sm px-md font-mono-code text-mono-code text-ink-secondary">user_102</td><td class="py-sm px-md font-mono-code text-mono-code text-ink-secondary">2023-10-25 22:40</td><td class="py-sm px-md font-body-data text-body-data text-ink text-right">3</td><td class="py-sm px-md font-body-data text-body-data text-ink text-right">1</td><td class="py-sm px-md font-mono-code text-mono-code text-ink-secondary">gpt-3.5-turbo</td><td class="py-sm px-md text-right relative"><div class="row-actions opacity-0 transition-opacity flex justify-end gap-xs"><button class="text-primary hover:text-accent-ink text-sm font-body-data px-xs">查看</button><button class="text-ink-secondary hover:text-ink text-sm font-body-data px-xs">压缩</button><button class="text-status-warn hover:text-ink text-sm font-body-data px-xs">重置</button><button class="text-status-err hover:text-error text-sm font-body-data px-xs">删除</button></div></td></tr>
+<tr class="table-row-hover hover:bg-surface-container-low transition-colors"><td class="py-sm px-md font-mono-code text-mono-code text-ink">group_339</td><td class="py-sm px-md font-mono-code text-mono-code text-ink-secondary">user_555</td><td class="py-sm px-md font-mono-code text-mono-code text-ink-secondary">2023-10-25 16:20</td><td class="py-sm px-md font-body-data text-body-data text-ink text-right">120</td><td class="py-sm px-md font-body-data text-body-data text-ink text-right">10</td><td class="py-sm px-md font-mono-code text-mono-code text-ink-secondary">deepseek-chat</td><td class="py-sm px-md text-right relative"><div class="row-actions opacity-0 transition-opacity flex justify-end gap-xs"><button class="text-primary hover:text-accent-ink text-sm font-body-data px-xs">查看</button><button class="text-ink-secondary hover:text-ink text-sm font-body-data px-xs">压缩</button><button class="text-status-warn hover:text-ink text-sm font-body-data px-xs">重置</button><button class="text-status-err hover:text-error text-sm font-body-data px-xs">删除</button></div></td></tr>
+</tbody>
+</table>
+</div>
+<!-- Footer Caption -->
+<p class="font-caption text-caption text-ink-tertiary text-center flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">info</span>
+                    session 按 scope_key/owner_key 隔离，不影响投递目标。
+                </p>
+</div>
+</div>
+</main>
+<!-- Side Drawer Scrim overlay -->
+<div class="fixed inset-0 bg-ink/20 backdrop-blur-[1px] z-30 transition-opacity"></div>
+<!-- Active Side Drawer -->
+<aside class="fixed right-0 top-0 h-screen w-[520px] bg-surface shadow-[rgba(42,37,32,0.1)_0px_0px_48px] z-40 flex flex-col border-l border-border transform transition-transform duration-300">
+<!-- Drawer Header -->
+<header class="flex justify-between items-center px-lg py-md border-b border-border bg-surface-container-lowest">
+<h3 class="font-section-header text-section-header text-ink flex items-center gap-xs">
+                会话详情 <span class="text-ink-secondary font-normal mx-xs">·</span> <span class="font-mono-code text-mono-code text-primary">group_782</span>
+</h3>
+<button class="text-ink-secondary hover:text-ink rounded-full p-xs hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</header>
+<!-- Drawer Content (Scrollable) -->
+<div class="flex-1 overflow-y-auto p-lg bg-bg">
+<!-- Meta Section -->
+<div class="bg-surface rounded-lg p-md mb-lg border border-border shadow-sm flex flex-wrap gap-lg">
+<div>
+<p class="font-label-caps text-label-caps text-ink-secondary uppercase mb-xs">Scope Key</p>
+<p class="font-mono-code text-mono-code text-ink">group_782</p>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-ink-secondary uppercase mb-xs">Owner Key</p>
+<p class="font-mono-code text-mono-code text-ink">user_291</p>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-ink-secondary uppercase mb-xs">Created At</p>
+<p class="font-mono-code text-mono-code text-ink">2023-09-15 08:30</p>
+</div>
+</div>
+<!-- Context Entries -->
+<div class="space-y-sm">
+<h4 class="font-label-caps text-label-caps text-ink-secondary uppercase mb-sm ml-xs">Context Entries (12)</h4>
+<!-- Entry: System -->
+<div class="bg-surface p-md rounded-lg border border-border shadow-sm flex items-start gap-md group">
+<span class="bg-surface-variant text-on-surface-variant font-label-caps text-[10px] px-2 py-1 rounded-sm uppercase tracking-wider shrink-0 mt-1">System</span>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-center mb-xs">
+<span class="font-caption text-caption text-ink-secondary">2023-10-27 14:15:02</span>
+</div>
+<p class="font-body-main text-body-main text-ink truncate font-mono-code text-sm">你是一个温柔的小女仆，尽力协助主人...</p>
+</div>
+<button class="opacity-0 group-hover:opacity-100 text-status-err hover:bg-error-container p-xs rounded transition-all shrink-0">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+<!-- Entry: User -->
+<div class="bg-surface p-md rounded-lg border border-border shadow-sm flex items-start gap-md group border-l-2 border-l-primary-container">
+<span class="bg-primary-container text-on-primary-container font-label-caps text-[10px] px-2 py-1 rounded-sm uppercase tracking-wider shrink-0 mt-1">User</span>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-center mb-xs">
+<span class="font-caption text-caption text-ink-secondary">2023-10-27 14:18:22</span>
+</div>
+<p class="font-body-main text-body-main text-ink">帮我总结一下今天群里的讨论记录。</p>
+</div>
+<button class="opacity-0 group-hover:opacity-100 text-status-err hover:bg-error-container p-xs rounded transition-all shrink-0">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+<!-- Entry: Assistant -->
+<div class="bg-surface p-md rounded-lg border border-border shadow-sm flex items-start gap-md group">
+<span class="bg-tertiary-container text-on-tertiary-container font-label-caps text-[10px] px-2 py-1 rounded-sm uppercase tracking-wider shrink-0 mt-1">Assistant</span>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-center mb-xs">
+<span class="font-caption text-caption text-ink-secondary">2023-10-27 14:18:45</span>
+</div>
+<p class="font-body-main text-body-main text-ink truncate">好的主人，今天的群聊主要集中在关于新功能...</p>
+</div>
+<button class="opacity-0 group-hover:opacity-100 text-status-err hover:bg-error-container p-xs rounded transition-all shrink-0">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+<!-- Entry: User -->
+<div class="bg-surface p-md rounded-lg border border-border shadow-sm flex items-start gap-md group border-l-2 border-l-primary-container">
+<span class="bg-primary-container text-on-primary-container font-label-caps text-[10px] px-2 py-1 rounded-sm uppercase tracking-wider shrink-0 mt-1">User</span>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-center mb-xs">
+<span class="font-caption text-caption text-ink-secondary">2023-10-27 14:20:10</span>
+</div>
+<p class="font-body-main text-body-main text-ink">太长了，再精简一点。</p>
+</div>
+<button class="opacity-0 group-hover:opacity-100 text-status-err hover:bg-error-container p-xs rounded transition-all shrink-0">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Drawer Footer -->
+<footer class="p-md border-t border-border bg-surface flex justify-end gap-sm shrink-0">
+<button class="px-lg py-sm rounded-lg font-body-data text-status-err bg-error-container hover:bg-error hover:text-on-error transition-colors">
+                重置会话
+            </button>
+<button class="px-lg py-sm rounded-lg font-body-data text-accent-ink bg-accent-soft hover:bg-primary hover:text-on-primary transition-colors shadow-sm">
+                压缩上下文
+            </button>
+</footer>
+</aside>
+</body></html>

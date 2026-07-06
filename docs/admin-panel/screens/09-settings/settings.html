@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>设置 Account &amp; Settings - Maid Bot</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#d9c2b8",
+                        "secondary-fixed": "#e7e2db",
+                        "bg": "#FBF8F4",
+                        "background": "#fff8f6",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#211a17",
+                        "tertiary": "#006a69",
+                        "on-secondary-fixed-variant": "#494742",
+                        "on-primary-container": "#662c0a",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#eedfda",
+                        "on-tertiary-fixed-variant": "#00504f",
+                        "outline": "#86736b",
+                        "status-warn": "#D9963E",
+                        "surface-variant": "#eedfda",
+                        "on-tertiary-container": "#004545",
+                        "ink-tertiary": "#9C9082",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#76d6d5",
+                        "on-secondary-container": "#67645f",
+                        "ink-secondary": "#6B6055",
+                        "accent-ink": "#8C4A2C",
+                        "tertiary-container": "#56b7b6",
+                        "on-primary-fixed": "#351000",
+                        "on-surface-variant": "#54433c",
+                        "surface-tint": "#904c29",
+                        "status-info": "#6C94B0",
+                        "status-err": "#D4584E",
+                        "on-secondary-fixed": "#1d1b17",
+                        "inverse-primary": "#ffb694",
+                        "secondary-container": "#e7e2db",
+                        "tertiary-fixed": "#93f2f1",
+                        "surface": "#FFFFFF",
+                        "inverse-surface": "#372f2b",
+                        "secondary-fixed-dim": "#cac6bf",
+                        "ink": "#2A2520",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#ffb694",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#e6d7d2",
+                        "surface-container-low": "#fff1eb",
+                        "border": "#E7DFD4",
+                        "on-primary-fixed-variant": "#733514",
+                        "inverse-on-surface": "#fdeee8",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#fff8f6",
+                        "primary-fixed": "#ffdbcc",
+                        "surface-container": "#faebe5",
+                        "primary-container": "#e8936a",
+                        "on-background": "#211a17",
+                        "on-tertiary-fixed": "#002020",
+                        "status-ok": "#5AA675",
+                        "accent-soft": "#F8E4D6",
+                        "surface-container-high": "#f4e5e0",
+                        "secondary": "#615e59",
+                        "on-primary": "#ffffff",
+                        "primary": "#904c29",
+                        "on-tertiary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "16px",
+                        "huge": "48px",
+                        "drawer-width": "480px",
+                        "base": "4px",
+                        "md": "12px",
+                        "xs": "4px",
+                        "xl": "24px",
+                        "sm": "8px",
+                        "xxl": "32px",
+                        "sidebar-width": "248px",
+                        "max-content-width": "1600px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Inter"],
+                        "body-data": ["Inter"],
+                        "page-title": ["Inter"],
+                        "caption": ["Inter"],
+                        "body-main": ["Inter"],
+                        "display-metric": ["Inter"],
+                        "mono-code": ["JetBrains Mono"],
+                        "section-header": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", { "lineHeight": "1.2", "letterSpacing": "0.04em", "fontWeight": "600" }],
+                        "body-data": ["14px", { "lineHeight": "1.5", "fontWeight": "500" }],
+                        "page-title": ["24px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "caption": ["12px", { "lineHeight": "1.4", "fontWeight": "400" }],
+                        "body-main": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "display-metric": ["28px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "mono-code": ["13px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "section-header": ["16px", { "lineHeight": "1.4", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #FBF8F4; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="font-body-main text-body-main text-on-surface antialiased bg-bg flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="w-sidebar-width h-screen fixed left-0 top-0 bg-bg shadow-sm flex flex-col h-full p-lg overflow-y-auto border-r border-border z-20">
+<div class="flex items-center gap-md mb-xxl mt-sm">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold">M</div>
+<div>
+<h1 class="font-page-title text-page-title text-accent-ink text-[18px]">Maid Bot</h1>
+<p class="font-caption text-caption text-ink-secondary">Gentle Assistant</p>
+</div>
+</div>
+<nav class="flex-1 space-y-sm">
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-ink-secondary hover:bg-secondary-container transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-ink-secondary hover:bg-secondary-container transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined">inbox</span>
+                Inbox
+            </a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-ink-secondary hover:bg-secondary-container transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined">checklist</span>
+                Todos
+            </a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-ink-secondary hover:bg-secondary-container transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined">memory</span>
+                Memories
+            </a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-ink-secondary hover:bg-secondary-container transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined">rss_feed</span>
+                RSS
+            </a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-ink-secondary hover:bg-secondary-container transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined">history</span>
+                Sessions
+            </a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-ink-secondary hover:bg-secondary-container transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined">psychology</span>
+                Models
+            </a>
+</nav>
+<div class="mt-auto pt-lg border-t border-border space-y-sm">
+<button class="w-full flex items-center justify-center gap-sm bg-surface border border-border text-on-surface py-sm rounded-lg hover:bg-secondary-container transition-colors active:scale-95 duration-150 font-body-data text-body-data mb-md shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                Add Resource
+            </button>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-primary font-bold bg-accent-soft active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-ink-secondary hover:bg-secondary-container transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined">monitor_heart</span>
+                Health Status
+            </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-sidebar-width flex-1 flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="h-[72px] bg-background docked full-width top-0 sticky flex justify-between items-center px-xl py-md z-10 border-b border-border shadow-sm">
+<div class="flex items-center gap-lg">
+<h2 class="font-page-title text-page-title text-on-surface">设置</h2>
+</div>
+<div class="flex items-center gap-lg">
+<button class="text-on-surface-variant hover:text-primary transition-all duration-200 p-sm rounded-full hover:bg-secondary-container">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-all duration-200 p-sm rounded-full hover:bg-secondary-container mr-md">
+<span class="material-symbols-outlined">help</span>
+</button>
+<button class="px-lg py-sm text-primary border border-primary rounded-lg hover:bg-primary-container hover:text-on-primary-container transition-colors font-body-data text-body-data">
+                    Export
+                </button>
+<button class="px-lg py-sm bg-primary-container text-on-primary-container rounded-lg hover:opacity-90 transition-opacity font-body-data text-body-data shadow-sm">
+                    保存更改
+                </button>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="p-xl max-w-4xl mx-auto w-full space-y-xl pb-xxl">
+<!-- 1. Manage Token -->
+<section class="bg-surface rounded-xl border border-border shadow-sm p-lg">
+<h3 class="font-section-header text-section-header text-on-surface mb-md">管理 Token</h3>
+<div class="flex items-end gap-md">
+<div class="flex-1">
+<label class="block font-caption text-caption text-ink-secondary mb-xs">Current API Token</label>
+<div class="relative">
+<input class="w-full bg-bg border border-outline-variant rounded-lg px-md py-sm font-mono-code text-mono-code text-on-surface focus:ring-1 focus:ring-primary focus:border-primary pr-[40px]" disabled="" type="password" value="secret_token_12345"/>
+<button class="absolute right-sm top-1/2 -translate-y-1/2 text-ink-secondary hover:text-on-surface p-xs rounded">
+<span class="material-symbols-outlined text-[18px]">visibility_off</span>
+</button>
+</div>
+</div>
+<button class="px-md py-sm bg-surface border border-outline-variant text-on-surface rounded-lg hover:bg-secondary-container transition-colors font-body-data text-body-data shadow-sm whitespace-nowrap">
+                        轮换 Token
+                    </button>
+</div>
+<p class="font-caption text-caption text-ink-secondary mt-sm">
+<span class="material-symbols-outlined text-[14px] align-middle mr-xs">info</span>
+                    轮换后需重新登录控制台.
+                </p>
+</section>
+<!-- 2. Console Access -->
+<section class="bg-surface rounded-xl border border-border shadow-sm p-lg">
+<div class="flex justify-between items-center mb-md border-b border-border pb-md">
+<div>
+<h3 class="font-section-header text-section-header text-on-surface">控制台访问</h3>
+<p class="font-caption text-caption text-ink-secondary">Configure web interface access and binding.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-secondary-fixed-dim peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+<span class="ml-3 font-body-data text-body-data text-on-surface">启用 Web 控制台</span>
+</label>
+</div>
+<div class="grid grid-cols-2 gap-lg mb-lg">
+<div>
+<label class="block font-caption text-caption text-ink-secondary mb-xs">监听地址 (Listen Address)</label>
+<input class="w-full bg-bg border border-outline-variant rounded-lg px-md py-sm font-mono-code text-mono-code text-on-surface focus:ring-1 focus:ring-primary focus:border-primary" type="text" value="127.0.0.1"/>
+</div>
+<div>
+<label class="block font-caption text-caption text-ink-secondary mb-xs">监听端口 (Listen Port)</label>
+<input class="w-full bg-bg border border-outline-variant rounded-lg px-md py-sm font-mono-code text-mono-code text-on-surface focus:ring-1 focus:ring-primary focus:border-primary" type="number" value="8080"/>
+</div>
+</div>
+<div>
+<label class="block font-caption text-caption text-ink-secondary mb-xs">允许来源 (web_console_allowed_origins)</label>
+<div class="space-y-sm bg-bg p-md rounded-lg border border-outline-variant">
+<div class="flex items-center gap-sm">
+<input class="flex-1 bg-surface border border-outline-variant rounded px-md py-xs font-mono-code text-mono-code text-on-surface" type="text" value="http://localhost:3000"/>
+<button class="text-status-err hover:bg-error-container p-xs rounded transition-colors">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="flex items-center gap-sm">
+<input class="flex-1 bg-surface border border-outline-variant rounded px-md py-xs font-mono-code text-mono-code text-on-surface" type="text" value="https://admin.example.com"/>
+<button class="text-status-err hover:bg-error-container p-xs rounded transition-colors">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<button class="flex items-center gap-xs text-primary font-body-data text-body-data mt-sm hover:underline">
+<span class="material-symbols-outlined text-[16px]">add</span> Add Origin
+                        </button>
+</div>
+</div>
+</section>
+<!-- 3. About -->
+<section class="bg-surface rounded-xl border border-border shadow-sm p-lg">
+<h3 class="font-section-header text-section-header text-on-surface mb-md">关于</h3>
+<div class="grid grid-cols-3 gap-lg">
+<div class="col-span-2 space-y-md">
+<div>
+<span class="font-caption text-caption text-ink-secondary block">Version</span>
+<span class="font-mono-code text-mono-code text-on-surface bg-bg px-sm py-xs rounded border border-outline-variant inline-block mt-xs">v0.13.2</span>
+</div>
+<div>
+<span class="font-caption text-caption text-ink-secondary block">Build Info</span>
+<span class="font-body-main text-body-main text-on-surface inline-block mt-xs">darwin/arm64 go1.21.0</span>
+</div>
+<div>
+<a class="font-body-data text-body-data text-primary hover:underline flex items-center gap-xs" href="/healthz">
+<span class="material-symbols-outlined text-[16px]">health_and_safety</span>
+                                Health Endpoint (/healthz)
+                            </a>
+</div>
+</div>
+<div class="flex flex-col items-end justify-center bg-bg rounded-lg border border-outline-variant p-md text-right">
+<span class="font-caption text-caption text-ink-secondary mb-xs">Uptime</span>
+<span class="font-display-metric text-display-metric text-status-ok">14d 2h</span>
+</div>
+</div>
+</section>
+<!-- 4. Danger Zone -->
+<section class="bg-error-container/20 rounded-xl border border-status-err/30 shadow-sm p-lg relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-status-err/50"></div>
+<h3 class="font-section-header text-section-header text-status-err mb-sm">危险操作</h3>
+<p class="font-caption text-caption text-on-surface-variant mb-lg">
+<span class="material-symbols-outlined text-[14px] align-middle mr-xs">warning</span>
+                    这些操作不可撤销，请确认.
+                </p>
+<div class="flex gap-md">
+<button class="px-md py-sm bg-surface border border-status-err/50 text-status-err rounded-lg hover:bg-error-container transition-colors font-body-data text-body-data shadow-sm">
+                        清除全部待确认
+                    </button>
+<button class="px-md py-sm bg-surface border border-outline-variant text-on-surface rounded-lg hover:bg-secondary-container transition-colors font-body-data text-body-data shadow-sm">
+                        导出 SQLite
+                    </button>
+</div>
+</section>
+</div>
+</main>
+</body></html>

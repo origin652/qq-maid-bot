@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Maid Bot Admin - 待办</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "on-tertiary-fixed-variant": "#00504f",
+                  "secondary": "#615e59",
+                  "primary-container": "#e8936a",
+                  "on-secondary-container": "#67645f",
+                  "surface": "#FFFFFF",
+                  "bg": "#FBF8F4",
+                  "on-surface-variant": "#54433c",
+                  "error-container": "#ffdad6",
+                  "on-tertiary-fixed": "#002020",
+                  "primary": "#904c29",
+                  "border": "#E7DFD4",
+                  "primary-fixed-dim": "#ffb694",
+                  "on-secondary-fixed": "#1d1b17",
+                  "outline": "#86736b",
+                  "accent-ink": "#8C4A2C",
+                  "on-primary": "#ffffff",
+                  "on-error": "#ffffff",
+                  "surface-variant": "#eedfda",
+                  "status-warn": "#D9963E",
+                  "surface-container-highest": "#eedfda",
+                  "on-primary-container": "#662c0a",
+                  "accent-soft": "#F8E4D6",
+                  "tertiary-fixed": "#93f2f1",
+                  "primary-fixed": "#ffdbcc",
+                  "ink-tertiary": "#9C9082",
+                  "surface-container-lowest": "#ffffff",
+                  "ink-secondary": "#6B6055",
+                  "status-info": "#6C94B0",
+                  "on-background": "#211a17",
+                  "on-primary-fixed": "#351000",
+                  "secondary-container": "#e7e2db",
+                  "on-error-container": "#93000a",
+                  "on-tertiary": "#ffffff",
+                  "on-primary-fixed-variant": "#733514",
+                  "surface-dim": "#e6d7d2",
+                  "on-secondary": "#ffffff",
+                  "on-surface": "#211a17",
+                  "surface-tint": "#904c29",
+                  "tertiary-container": "#56b7b6",
+                  "tertiary": "#006a69",
+                  "inverse-on-surface": "#fdeee8",
+                  "status-ok": "#5AA675",
+                  "secondary-fixed-dim": "#cac6bf",
+                  "on-secondary-fixed-variant": "#494742",
+                  "inverse-primary": "#ffb694",
+                  "surface-container": "#faebe5",
+                  "surface-container-low": "#fff1eb",
+                  "ink": "#2A2520",
+                  "on-tertiary-container": "#004545",
+                  "background": "#fff8f6",
+                  "status-err": "#D4584E",
+                  "error": "#ba1a1a",
+                  "inverse-surface": "#372f2b",
+                  "surface-container-high": "#f4e5e0",
+                  "surface-bright": "#fff8f6",
+                  "outline-variant": "#d9c2b8",
+                  "tertiary-fixed-dim": "#76d6d5",
+                  "secondary-fixed": "#e7e2db"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px"
+          },
+          "spacing": {
+                  "huge": "48px",
+                  "drawer-width": "480px",
+                  "base": "4px",
+                  "sm": "8px",
+                  "xl": "24px",
+                  "sidebar-width": "248px",
+                  "lg": "16px",
+                  "xxl": "32px",
+                  "xs": "4px",
+                  "md": "12px",
+                  "max-content-width": "1600px"
+          },
+          "fontFamily": {
+                  "page-title": [
+                          "Inter"
+                  ],
+                  "mono-code": [
+                          "JetBrains Mono"
+                  ],
+                  "section-header": [
+                          "Inter"
+                  ],
+                  "label-caps": [
+                          "Inter"
+                  ],
+                  "caption": [
+                          "Inter"
+                  ],
+                  "body-data": [
+                          "Inter"
+                  ],
+                  "display-metric": [
+                          "Inter"
+                  ],
+                  "body-main": [
+                          "Inter"
+                  ]
+          },
+          "fontSize": {
+                  "page-title": [
+                          "24px",
+                          {
+                                  "lineHeight": "1.2",
+                                  "fontWeight": "600"
+                          }
+                  ],
+                  "mono-code": [
+                          "13px",
+                          {
+                                  "lineHeight": "1.5",
+                                  "fontWeight": "400"
+                          }
+                  ],
+                  "section-header": [
+                          "16px",
+                          {
+                                  "lineHeight": "1.4",
+                                  "fontWeight": "600"
+                          }
+                  ],
+                  "label-caps": [
+                          "12px",
+                          {
+                                  "lineHeight": "1.2",
+                                  "letterSpacing": "0.04em",
+                                  "fontWeight": "600"
+                          }
+                  ],
+                  "caption": [
+                          "12px",
+                          {
+                                  "lineHeight": "1.4",
+                                  "fontWeight": "400"
+                          }
+                  ],
+                  "body-data": [
+                          "14px",
+                          {
+                                  "lineHeight": "1.5",
+                                  "fontWeight": "500"
+                          }
+                  ],
+                  "display-metric": [
+                          "28px",
+                          {
+                                  "lineHeight": "1.2",
+                                  "fontWeight": "600"
+                          }
+                  ],
+                  "body-main": [
+                          "14px",
+                          {
+                                  "lineHeight": "1.5",
+                                  "fontWeight": "400"
+                          }
+                  ]
+          }
+        },
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+    }
+    .scrollbar-hide {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-bg text-on-surface font-body-main text-body-main antialiased selection:bg-accent-soft selection:text-accent-ink overflow-x-hidden min-h-screen flex">
+<!-- SideNavBar Component (Simulated from JSON Blueprint) -->
+<aside class="w-sidebar-width h-screen fixed left-0 top-0 shadow-sm dark:shadow-none bg-surface dark:bg-surface-dim flex flex-col py-xl px-md z-40 border-r border-border">
+<div class="mb-xl px-sm">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold">M</div>
+<div>
+<h1 class="font-page-title text-page-title text-primary dark:text-primary-fixed-dim font-bold">Maid Bot</h1>
+<p class="font-caption text-caption text-ink-secondary">Admin Console</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-sm">
+<div class="font-label-caps text-label-caps text-ink-secondary uppercase px-sm mt-lg mb-xs">概览</div>
+<a class="flex items-center gap-md px-sm py-2 rounded-lg text-ink-secondary dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors active:scale-[0.98] transition-transform" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>仪表盘</span>
+</a>
+<a class="flex items-center gap-md px-sm py-2 rounded-lg text-ink-secondary dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors active:scale-[0.98] transition-transform" href="#">
+<span class="material-symbols-outlined text-[20px]">fact_check</span>
+<span>待确认</span>
+</a>
+<div class="font-label-caps text-label-caps text-ink-secondary uppercase px-sm mt-xl mb-xs">资源</div>
+<a class="flex items-center gap-md px-sm py-2 rounded-lg bg-accent-soft text-accent-ink font-bold border-r-2 border-primary active:scale-[0.98] transition-transform" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">assignment</span>
+<span>待办</span>
+</a>
+<a class="flex items-center gap-md px-sm py-2 rounded-lg text-ink-secondary dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors active:scale-[0.98] transition-transform" href="#">
+<span class="material-symbols-outlined text-[20px]">memory</span>
+<span>记忆</span>
+</a>
+<a class="flex items-center gap-md px-sm py-2 rounded-lg text-ink-secondary dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors active:scale-[0.98] transition-transform" href="#">
+<span class="material-symbols-outlined text-[20px]">subscriptions</span>
+<span>订阅</span>
+</a>
+<a class="flex items-center gap-md px-sm py-2 rounded-lg text-ink-secondary dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors active:scale-[0.98] transition-transform" href="#">
+<span class="material-symbols-outlined text-[20px]">forum</span>
+<span>会话</span>
+</a>
+<a class="flex items-center gap-md px-sm py-2 rounded-lg text-ink-secondary dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors active:scale-[0.98] transition-transform" href="#">
+<span class="material-symbols-outlined text-[20px]">smart_toy</span>
+<span>模型</span>
+</a>
+</nav>
+<div class="mt-auto space-y-sm">
+<a class="flex items-center gap-md px-sm py-2 rounded-lg text-ink-secondary dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors active:scale-[0.98] transition-transform" href="#">
+<span class="material-symbols-outlined text-[20px]">help</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-md px-sm py-2 rounded-lg text-ink-secondary dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors active:scale-[0.98] transition-transform" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span>Sign Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-sidebar-width flex-1 flex flex-col min-h-screen">
+<!-- TopAppBar Component (Simulated from JSON Blueprint) -->
+<header class="bg-bg dark:bg-background h-16 flex justify-between items-center px-xl w-full max-w-max-content-width mx-auto border-b border-border z-30 sticky top-0">
+<div class="flex items-center gap-lg">
+<h2 class="font-page-title text-page-title text-on-surface dark:text-on-surface font-semibold">待办</h2>
+</div>
+<div class="flex items-center gap-lg">
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-ink-secondary text-[18px]">search</span>
+<input class="w-full h-9 pl-9 pr-3 rounded-lg border border-border bg-surface text-body-main font-body-main focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-shadow placeholder:text-ink-tertiary shadow-sm" placeholder="搜索待办..." type="text"/>
+</div>
+<div class="flex items-center gap-md">
+<button class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-ink-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<button class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold">
+<span class="material-symbols-outlined text-[20px]">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Content Area -->
+<div class="flex-1 p-xl max-w-max-content-width mx-auto w-full">
+<!-- Context Bar / Filters -->
+<div class="flex justify-between items-center mb-lg">
+<div class="flex gap-2 bg-surface p-1 rounded-lg border border-border shadow-sm">
+<button class="px-3 py-1 rounded-md text-sm font-medium bg-accent-soft text-accent-ink transition-colors">全部</button>
+<button class="px-3 py-1 rounded-md text-sm font-medium text-ink-secondary hover:bg-surface-container-low transition-colors">未完成</button>
+<button class="px-3 py-1 rounded-md text-sm font-medium text-ink-secondary hover:bg-surface-container-low transition-colors">已完成</button>
+<button class="px-3 py-1 rounded-md text-sm font-medium text-ink-secondary hover:bg-surface-container-low transition-colors">已取消</button>
+</div>
+<button class="h-9 px-4 rounded-lg bg-primary text-on-primary font-medium flex items-center gap-2 hover:bg-accent-ink transition-colors shadow-sm" id="new-todo-btn">
+<span class="material-symbols-outlined text-[18px]">add</span>
+          新增待办
+        </button>
+</div>
+<!-- Table Container -->
+<div class="bg-surface rounded-xl border border-border shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-border bg-surface-container-lowest">
+<th class="py-3 px-4 font-label-caps text-label-caps text-ink-secondary uppercase tracking-wider">状态</th>
+<th class="py-3 px-4 font-label-caps text-label-caps text-ink-secondary uppercase tracking-wider">内容</th>
+<th class="py-3 px-4 font-label-caps text-label-caps text-ink-secondary uppercase tracking-wider">作用域</th>
+<th class="py-3 px-4 font-label-caps text-label-caps text-ink-secondary uppercase tracking-wider">到期</th>
+<th class="py-3 px-4 font-label-caps text-label-caps text-ink-secondary uppercase tracking-wider">重复</th>
+<th class="py-3 px-4 font-label-caps text-label-caps text-ink-secondary uppercase tracking-wider text-right">操作</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border">
+<!-- Row 1 (Selected/Focused) -->
+<tr class="group hover:bg-surface-container-low transition-colors bg-accent-soft/30">
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-status-warn/20 text-status-warn border border-status-warn/30">
+<span class="w-1.5 h-1.5 rounded-full bg-status-warn mr-1.5"></span> 未完成
+                  </span>
+</td>
+<td class="py-3 px-4 font-body-data text-body-data text-ink truncate max-w-[200px]" title="整理周报数据并发送给相关人员">整理周报数据并发送给相关人员...</td>
+<td class="py-3 px-4 font-mono-code text-mono-code text-ink-secondary">global</td>
+<td class="py-3 px-4 font-mono-code text-mono-code text-ink-secondary">2023-10-27 18:00</td>
+<td class="py-3 px-4 flex items-center gap-1.5 text-ink-secondary">
+<span class="material-symbols-outlined text-[16px]">autorenew</span> 每周
+                </td>
+<td class="py-3 px-4 text-right">
+<div class="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1 rounded text-status-ok hover:bg-status-ok/10" title="完成"><span class="material-symbols-outlined text-[18px]">check_circle</span></button>
+<button class="p-1 rounded text-ink-secondary hover:bg-surface-variant" title="编辑"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+<button class="p-1 rounded text-status-err hover:bg-status-err/10" title="删除"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="group hover:bg-surface-container-low transition-colors">
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-status-ok/20 text-status-ok border border-status-ok/30">
+<span class="w-1.5 h-1.5 rounded-full bg-status-ok mr-1.5"></span> 已完成
+                  </span>
+</td>
+<td class="py-3 px-4 font-body-data text-body-data text-ink truncate max-w-[200px]" title="清理本地缓存目录">清理本地缓存目录</td>
+<td class="py-3 px-4 font-mono-code text-mono-code text-ink-secondary">local_system</td>
+<td class="py-3 px-4 font-mono-code text-mono-code text-ink-secondary">2023-10-26 12:00</td>
+<td class="py-3 px-4 flex items-center gap-1.5 text-ink-secondary">
+<span class="material-symbols-outlined text-[16px]">event_repeat</span> 每日
+                </td>
+<td class="py-3 px-4 text-right">
+<div class="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1 rounded text-ink-secondary hover:bg-surface-variant" title="编辑"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+<button class="p-1 rounded text-status-err hover:bg-status-err/10" title="删除"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="group hover:bg-surface-container-low transition-colors">
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-ink-tertiary/20 text-ink-tertiary border border-ink-tertiary/30">
+<span class="w-1.5 h-1.5 rounded-full bg-ink-tertiary mr-1.5"></span> 已取消
+                  </span>
+</td>
+<td class="py-3 px-4 font-body-data text-body-data text-ink truncate max-w-[200px]" title="同步用户数据到备份服务器">同步用户数据到备份服务器...</td>
+<td class="py-3 px-4 font-mono-code text-mono-code text-ink-secondary">db_cluster</td>
+<td class="py-3 px-4 font-mono-code text-mono-code text-ink-secondary">2023-10-25 00:00</td>
+<td class="py-3 px-4 flex items-center gap-1.5 text-ink-secondary text-sm">
+                  -
+                </td>
+<td class="py-3 px-4 text-right">
+<div class="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1 rounded text-ink-secondary hover:bg-surface-variant" title="编辑"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+<button class="p-1 rounded text-status-err hover:bg-status-err/10" title="删除"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="group hover:bg-surface-container-low transition-colors">
+<td class="py-3 px-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-status-warn/20 text-status-warn border border-status-warn/30">
+<span class="w-1.5 h-1.5 rounded-full bg-status-warn mr-1.5"></span> 未完成
+                  </span>
+</td>
+<td class="py-3 px-4 font-body-data text-body-data text-ink truncate max-w-[200px]" title="更新 API 文档和依赖版本">更新 API 文档和依赖版本</td>
+<td class="py-3 px-4 font-mono-code text-mono-code text-ink-secondary">project_x</td>
+<td class="py-3 px-4 font-mono-code text-mono-code text-ink-secondary">2023-10-28 10:00</td>
+<td class="py-3 px-4 flex items-center gap-1.5 text-ink-secondary text-sm">
+                  -
+                </td>
+<td class="py-3 px-4 text-right">
+<div class="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1 rounded text-status-ok hover:bg-status-ok/10" title="完成"><span class="material-symbols-outlined text-[18px]">check_circle</span></button>
+<button class="p-1 rounded text-ink-secondary hover:bg-surface-variant" title="编辑"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+<button class="p-1 rounded text-ink-secondary hover:bg-surface-variant" title="取消"><span class="material-symbols-outlined text-[18px]">cancel</span></button>
+<button class="p-1 rounded text-status-err hover:bg-status-err/10" title="删除"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-4 py-3 border-t border-border bg-surface-container-lowest">
+<p class="font-caption text-caption text-ink-tertiary">显示编号与数据库内部 ID 分离</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Drawer Scrim (Hidden by default) -->
+<div class="fixed inset-0 bg-ink/20 backdrop-blur-sm z-50 opacity-0 pointer-events-none transition-opacity duration-300" id="drawer-scrim"></div>
+<!-- Drawer (Hidden by default, slides in from right) -->
+<aside class="fixed top-0 right-0 w-[520px] h-screen bg-surface shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col border-l border-border" id="todo-drawer">
+<!-- Header -->
+<div class="h-16 px-xl flex items-center justify-between border-b border-border shrink-0 bg-surface-container-lowest">
+<h3 class="font-section-header text-section-header text-on-surface">新增待办</h3>
+<button class="w-8 h-8 flex items-center justify-center rounded-full text-ink-secondary hover:bg-surface-variant transition-colors" id="close-drawer-btn">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Body -->
+<div class="flex-1 overflow-y-auto p-xl space-y-lg custom-scrollbar">
+<!-- Field: 内容 -->
+<div class="flex flex-col gap-xs">
+<label class="font-body-data text-body-data text-ink font-medium">内容 <span class="text-status-err">*</span></label>
+<textarea class="w-full rounded-lg border border-border bg-surface-container-lowest p-3 text-body-main font-body-main focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-shadow resize-none shadow-sm" placeholder="描述需要完成的任务..." rows="3"></textarea>
+</div>
+<!-- Field Row: 作用域 & 优先级 -->
+<div class="grid grid-cols-2 gap-lg">
+<div class="flex flex-col gap-xs">
+<label class="font-body-data text-body-data text-ink font-medium">作用域</label>
+<div class="relative">
+<select class="w-full h-10 px-3 rounded-lg border border-border bg-surface-container-lowest text-body-main font-mono-code focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary appearance-none shadow-sm">
+<option value="global">global</option>
+<option value="local">local</option>
+<option value="project">project</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-ink-secondary pointer-events-none text-[20px]">expand_more</span>
+</div>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-body-data text-body-data text-ink font-medium">优先级</label>
+<div class="flex h-10 bg-surface-container rounded-lg p-1">
+<button class="flex-1 rounded-md text-sm font-medium text-ink-secondary hover:bg-surface-variant transition-colors">低</button>
+<button class="flex-1 rounded-md text-sm font-medium bg-surface shadow-sm text-ink transition-colors">中</button>
+<button class="flex-1 rounded-md text-sm font-medium text-status-warn hover:bg-status-warn/10 transition-colors">高</button>
+</div>
+</div>
+</div>
+<!-- Field Row: 到期日期 & 重复周期 -->
+<div class="grid grid-cols-2 gap-lg">
+<div class="flex flex-col gap-xs">
+<label class="font-body-data text-body-data text-ink font-medium">到期日期</label>
+<div class="relative">
+<input class="w-full h-10 px-3 rounded-lg border border-border bg-surface-container-lowest text-body-main font-mono-code focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary shadow-sm" type="date" value="2023-10-27"/>
+</div>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-body-data text-body-data text-ink font-medium">重复周期</label>
+<div class="relative">
+<select class="w-full h-10 px-3 rounded-lg border border-border bg-surface-container-lowest text-body-main font-body-main focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary appearance-none shadow-sm">
+<option value="none">不重复</option>
+<option value="daily">每日</option>
+<option value="weekly">每周</option>
+<option value="monthly">每月</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-ink-secondary pointer-events-none text-[20px]">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Field: 备注 -->
+<div class="flex flex-col gap-xs">
+<label class="font-body-data text-body-data text-ink font-medium">备注 (可选)</label>
+<textarea class="w-full rounded-lg border border-border bg-surface-container-lowest p-3 text-body-main font-body-main focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-shadow resize-none shadow-sm text-ink-secondary" placeholder="添加附加信息..." rows="2"></textarea>
+</div>
+</div>
+<!-- Footer -->
+<div class="p-xl border-t border-border flex justify-end gap-md bg-surface-container-lowest shrink-0">
+<button class="h-10 px-4 rounded-lg font-medium text-ink-secondary hover:bg-surface-variant transition-colors" id="cancel-drawer-btn">取消</button>
+<button class="h-10 px-6 rounded-lg font-medium bg-primary text-on-primary hover:bg-accent-ink transition-colors shadow-sm">保存</button>
+</div>
+</aside>
+<style>
+    /* Custom Scrollbar for Drawer to maintain aesthetic */
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background-color: #E7DFD4;
+      border-radius: 20px;
+    }
+  </style>
+<script>
+    // Simple Drawer Interaction Logic
+    const drawer = document.getElementById('todo-drawer');
+    const scrim = document.getElementById('drawer-scrim');
+    const openBtn = document.getElementById('new-todo-btn');
+    const closeBtn = document.getElementById('close-drawer-btn');
+    const cancelBtn = document.getElementById('cancel-drawer-btn');
+
+    function openDrawer() {
+      scrim.classList.remove('opacity-0', 'pointer-events-none');
+      scrim.classList.add('opacity-100');
+      drawer.classList.remove('translate-x-full');
+    }
+
+    function closeDrawer() {
+      scrim.classList.remove('opacity-100');
+      scrim.classList.add('opacity-0', 'pointer-events-none');
+      drawer.classList.add('translate-x-full');
+    }
+
+    openBtn.addEventListener('click', openDrawer);
+    closeBtn.addEventListener('click', closeDrawer);
+    cancelBtn.addEventListener('click', closeDrawer);
+    scrim.addEventListener('click', closeDrawer);
+  </script>
+</body></html>

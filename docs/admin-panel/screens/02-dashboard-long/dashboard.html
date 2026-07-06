@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>小女仆机器人 - 仪表盘</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "ink-tertiary": "#9C9082",
+                        "inverse-primary": "#ffb694",
+                        "border": "#E7DFD4",
+                        "status-err": "#D4584E",
+                        "outline": "#86736b",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#ffb694",
+                        "on-surface-variant": "#54433c",
+                        "surface-container-highest": "#eedfda",
+                        "background": "#fff8f6",
+                        "accent-ink": "#8C4A2C",
+                        "ink-secondary": "#6B6055",
+                        "tertiary": "#006a69",
+                        "surface-tint": "#904c29",
+                        "status-ok": "#5AA675",
+                        "secondary-fixed-dim": "#cac6bf",
+                        "accent-soft": "#F8E4D6",
+                        "tertiary-container": "#56b7b6",
+                        "on-primary-container": "#662c0a",
+                        "ink": "#2A2520",
+                        "surface-container-high": "#f4e5e0",
+                        "on-surface": "#211a17",
+                        "on-secondary-container": "#67645f",
+                        "tertiary-fixed-dim": "#76d6d5",
+                        "error-container": "#ffdad6",
+                        "status-warn": "#D9963E",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed": "#e7e2db",
+                        "surface": "#FFFFFF",
+                        "secondary-container": "#e7e2db",
+                        "surface-dim": "#e6d7d2",
+                        "surface-container": "#faebe5",
+                        "on-primary-fixed-variant": "#733514",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#fff1eb",
+                        "surface-bright": "#fff8f6",
+                        "primary": "#904c29",
+                        "outline-variant": "#d9c2b8",
+                        "error": "#ba1a1a",
+                        "on-background": "#211a17",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed-variant": "#00504f",
+                        "on-secondary-fixed-variant": "#494742",
+                        "surface-variant": "#eedfda",
+                        "on-primary-fixed": "#351000",
+                        "primary-container": "#e8936a",
+                        "on-secondary-fixed": "#1d1b17",
+                        "tertiary-fixed": "#93f2f1",
+                        "secondary": "#615e59",
+                        "status-info": "#6C94B0",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#002020",
+                        "on-secondary": "#ffffff",
+                        "bg": "#FBF8F4",
+                        "on-tertiary-container": "#004545",
+                        "inverse-on-surface": "#fdeee8",
+                        "primary-fixed": "#ffdbcc",
+                        "inverse-surface": "#372f2b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "24px",
+                        "sidebar-width": "248px",
+                        "base": "4px",
+                        "lg": "16px",
+                        "sm": "8px",
+                        "max-content-width": "1600px",
+                        "xxl": "32px",
+                        "md": "12px",
+                        "huge": "48px",
+                        "xs": "4px",
+                        "drawer-width": "480px"
+                    },
+                    "fontFamily": {
+                        "mono-code": ["JetBrains Mono"],
+                        "body-data": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "display-metric": ["Inter"],
+                        "caption": ["Inter"],
+                        "section-header": ["Inter"],
+                        "page-title": ["Inter"],
+                        "body-main": ["Inter"]
+                    },
+                    "fontSize": {
+                        "mono-code": ["13px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-data": ["14px", { "lineHeight": "1.5", "fontWeight": "500" }],
+                        "label-caps": ["12px", { "lineHeight": "1.2", "letterSpacing": "0.04em", "fontWeight": "600" }],
+                        "display-metric": ["28px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "caption": ["12px", { "lineHeight": "1.4", "fontWeight": "400" }],
+                        "section-header": ["16px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "page-title": ["24px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "body-main": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }]
+                    },
+                    "boxShadow": {
+                        "level-1": "0 1px 2px rgba(42, 37, 32, 0.05)",
+                        "level-2": "0 4px 16px rgba(42, 37, 32, 0.08)"
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-bg text-on-surface font-body-main antialiased h-screen flex overflow-hidden">
+<!-- Persistent LEFT SIDEBAR -->
+<aside class="w-sidebar-width bg-surface border-r border-border flex flex-col h-full flex-shrink-0 relative z-20">
+<!-- Sidebar Top: Logo -->
+<div class="h-16 flex items-center px-lg border-b border-border/50 flex-shrink-0">
+<img alt="Maid Bot Logo" class="w-6 h-6 object-contain mr-md" data-alt="A minimalist logo for Maid Bot, featuring clean vector lines and soft pastel colors, embodying a gentle and efficient administrative assistant persona." src="https://lh3.googleusercontent.com/aida/AP1WRLv-HNZxmXVqWmTF9WoqslVaJ-3UfSmOLj-GTo_AL25pXiy4og1danr6G5N14_Ag8AKgwwF2dkBjbW_aCQWbhpwWi0CjtXiaAnXgPAQkJeVdJpKlzYpJ8xRcUZqIHqj3LhUekWLt2bYxkPz12neSzLT60eAs_-Qax5xYueYb2hrb4k4IH0baeiqbNFqUyqTu3bwNkzzO9yx7lMzVlSvc_i4SQfmuFSb6PYSHVztvJEEt1_5bHCQu-23Lj9wk"/>
+<span class="font-section-header text-section-header text-ink font-semibold">小女仆 · Console</span>
+</div>
+<!-- Navigation Groups -->
+<nav class="flex-1 overflow-y-auto py-lg px-md space-y-xl custom-scrollbar">
+<!-- Group: 概览 -->
+<div>
+<h3 class="font-label-caps text-label-caps text-ink-tertiary mb-sm px-sm uppercase tracking-wider">概览</h3>
+<ul class="space-y-base">
+<li>
+<a class="flex items-center px-sm py-[6px] rounded-lg bg-accent-soft text-accent-ink transition-colors group" href="#">
+<span class="material-symbols-outlined mr-md text-[20px] icon-fill">dashboard</span>
+<span class="font-body-data text-body-data">仪表盘</span>
+</a>
+</li>
+<li>
+<a class="flex items-center px-sm py-[6px] rounded-lg text-ink-secondary hover:bg-surface-container-low transition-colors group" href="#">
+<span class="material-symbols-outlined mr-md text-[20px]">fact_check</span>
+<span class="font-body-data text-body-data">待确认</span>
+<span class="ml-auto bg-error/10 text-error px-2 py-0.5 rounded-full font-caption text-[10px]">3</span>
+</a>
+</li>
+</ul>
+</div>
+<!-- Group: 资源 -->
+<div>
+<h3 class="font-label-caps text-label-caps text-ink-tertiary mb-sm px-sm uppercase tracking-wider">资源</h3>
+<ul class="space-y-base">
+<li>
+<a class="flex items-center px-sm py-[6px] rounded-lg text-ink-secondary hover:bg-surface-container-low transition-colors group" href="#">
+<span class="material-symbols-outlined mr-md text-[20px]">list_alt</span>
+<span class="font-body-data text-body-data">待办</span>
+</a>
+</li>
+<li>
+<a class="flex items-center px-sm py-[6px] rounded-lg text-ink-secondary hover:bg-surface-container-low transition-colors group" href="#">
+<span class="material-symbols-outlined mr-md text-[20px]">memory</span>
+<span class="font-body-data text-body-data">记忆</span>
+</a>
+</li>
+<li>
+<a class="flex items-center px-sm py-[6px] rounded-lg text-ink-secondary hover:bg-surface-container-low transition-colors group" href="#">
+<span class="material-symbols-outlined mr-md text-[20px]">rss_feed</span>
+<span class="font-body-data text-body-data">订阅</span>
+</a>
+</li>
+<li>
+<a class="flex items-center px-sm py-[6px] rounded-lg text-ink-secondary hover:bg-surface-container-low transition-colors group" href="#">
+<span class="material-symbols-outlined mr-md text-[20px]">forum</span>
+<span class="font-body-data text-body-data">会话</span>
+</a>
+</li>
+<li>
+<a class="flex items-center px-sm py-[6px] rounded-lg text-ink-secondary hover:bg-surface-container-low transition-colors group" href="#">
+<span class="material-symbols-outlined mr-md text-[20px]">neurology</span>
+<span class="font-body-data text-body-data">模型</span>
+</a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Sidebar Bottom: Identity & Health -->
+<div class="mt-auto border-t border-border/50 p-lg bg-surface-bright flex-shrink-0">
+<!-- Identity Row -->
+<div class="flex items-center justify-between mb-md">
+<div class="flex items-center">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center text-ink font-body-data border border-border">
+<span class="material-symbols-outlined text-[18px]">person</span>
+</div>
+<div class="ml-sm">
+<p class="font-body-data text-body-data text-ink leading-tight">管理员</p>
+</div>
+</div>
+<button class="text-ink-tertiary hover:text-ink transition-colors p-sm rounded hover:bg-surface-container-low" title="Log Out">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+</button>
+</div>
+<!-- Pinned Mini Health Card -->
+<div class="bg-surface-container-low rounded-lg p-sm border border-border/40 flex flex-col gap-1.5 shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center text-ink-secondary gap-1.5">
+<div class="w-2 h-2 rounded-full bg-status-ok"></div>
+<span class="font-caption text-caption">DeepSeek · deepseek-chat</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-caption text-caption text-ink-tertiary">心跳 OK</span>
+<span class="material-symbols-outlined text-status-ok text-[14px]">favorite</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- MAIN CONTENT AREA -->
+<main class="flex-1 flex flex-col h-full min-w-0 bg-bg relative">
+<!-- CONTEXT BAR -->
+<header class="h-14 bg-surface border-b border-border flex items-center justify-between px-xl flex-shrink-0 z-10 shadow-level-1">
+<div class="flex items-center text-ink-secondary font-body-data text-body-data">
+<span class="text-ink">仪表盘</span>
+</div>
+<div class="flex items-center gap-md">
+<span class="font-caption text-caption text-ink-tertiary">最后刷新：刚刚</span>
+<button class="flex items-center gap-1.5 px-md py-1.5 bg-surface-container hover:bg-surface-container-high text-ink rounded-lg border border-border transition-colors font-body-data text-body-data shadow-sm">
+<span class="material-symbols-outlined text-[16px]">refresh</span>
+                    刷新状态
+                </button>
+</div>
+</header>
+<!-- DASHBOARD SCROLLABLE CONTENT -->
+<div class="flex-1 overflow-y-auto p-xl">
+<div class="max-w-max-content-width mx-auto space-y-xl">
+<!-- 1. HEALTH CARDS (4 columns) -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-lg">
+<!-- Card 1 -->
+<div class="bg-surface rounded-xl p-lg border border-border shadow-level-1 flex flex-col justify-between h-[104px]">
+<div class="flex items-center justify-between text-ink-secondary mb-1">
+<span class="font-caption text-caption uppercase tracking-wider">服务状态</span>
+<span class="material-symbols-outlined text-[18px]">dns</span>
+</div>
+<div class="flex items-center">
+<span class="inline-flex items-center px-2 py-1 rounded-md bg-status-ok/10 text-status-ok font-body-data text-[13px]">
+<span class="w-1.5 h-1.5 rounded-full bg-status-ok mr-1.5"></span>
+                                OK
+                            </span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface rounded-xl p-lg border border-border shadow-level-1 flex flex-col justify-between h-[104px]">
+<div class="flex items-center justify-between text-ink-secondary mb-1">
+<span class="font-caption text-caption uppercase tracking-wider">Provider</span>
+<span class="material-symbols-outlined text-[18px]">hub</span>
+</div>
+<div class="font-body-data text-[15px] text-ink font-medium">
+                            DeepSeek
+                        </div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface rounded-xl p-lg border border-border shadow-level-1 flex flex-col justify-between h-[104px]">
+<div class="flex items-center justify-between text-ink-secondary mb-1">
+<span class="font-caption text-caption uppercase tracking-wider">Model</span>
+<span class="material-symbols-outlined text-[18px]">model_training</span>
+</div>
+<div class="font-mono-code text-mono-code text-ink bg-surface-container-low px-2 py-1 rounded w-fit">
+                            deepseek-chat
+                        </div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface rounded-xl p-lg border border-border shadow-level-1 flex flex-col justify-between h-[104px]">
+<div class="flex items-center justify-between text-ink-secondary mb-1">
+<span class="font-caption text-caption uppercase tracking-wider">Stream</span>
+<span class="material-symbols-outlined text-[18px]">water_drop</span>
+</div>
+<div class="font-mono-code text-mono-code text-ink">
+                            true
+                        </div>
+</div>
+</section>
+<!-- 2. METRICS (3 columns) -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+<!-- Metric 1 -->
+<div class="bg-surface rounded-xl p-lg border border-border shadow-level-1 flex items-center justify-between">
+<div>
+<div class="font-caption text-caption text-ink-tertiary mb-sm">今日待确认</div>
+<div class="font-display-metric text-display-metric text-status-warn">3</div>
+</div>
+<div class="w-12 h-12 rounded-full bg-status-warn/10 flex items-center justify-center text-status-warn">
+<span class="material-symbols-outlined text-[24px]">fact_check</span>
+</div>
+</div>
+<!-- Metric 2 -->
+<div class="bg-surface rounded-xl p-lg border border-border shadow-level-1 flex items-center justify-between">
+<div>
+<div class="font-caption text-caption text-ink-tertiary mb-sm">活跃会话</div>
+<div class="font-display-metric text-display-metric text-ink">12</div>
+</div>
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center text-ink-secondary">
+<span class="material-symbols-outlined text-[24px]">forum</span>
+</div>
+</div>
+<!-- Metric 3 -->
+<div class="bg-surface rounded-xl p-lg border border-border shadow-level-1 flex items-center justify-between">
+<div>
+<div class="font-caption text-caption text-ink-tertiary mb-sm">RSS 待推送</div>
+<div class="font-display-metric text-display-metric text-ink">5</div>
+</div>
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center text-ink-secondary">
+<span class="material-symbols-outlined text-[24px]">rss_feed</span>
+</div>
+</div>
+</section>
+<!-- 3. TWO COLUMNS BELOW -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
+<!-- LEFT (Wide): 近期动态 -->
+<div class="lg:col-span-2 bg-surface rounded-xl border border-border shadow-level-1 overflow-hidden flex flex-col">
+<div class="px-lg py-md border-b border-border/50 bg-surface-bright flex justify-between items-center">
+<h2 class="font-section-header text-section-header text-ink">近期动态</h2>
+<button class="text-ink-tertiary hover:text-ink transition-colors font-caption text-caption">查看全部</button>
+</div>
+<div class="p-0">
+<!-- Event Row 1 -->
+<div class="flex items-start px-lg py-md border-b border-border/30 hover:bg-surface-container-lowest transition-colors">
+<div class="text-ink-tertiary font-mono-code text-[12px] w-[60px] flex-shrink-0 mt-0.5">10:42</div>
+<div class="flex-1 ml-md">
+<p class="font-body-main text-body-main text-ink">记忆草稿待你确认 · 群A</p>
+</div>
+<span class="material-symbols-outlined text-ink-tertiary text-[16px]">memory</span>
+</div>
+<!-- Event Row 2 -->
+<div class="flex items-start px-lg py-md border-b border-border/30 hover:bg-surface-container-lowest transition-colors">
+<div class="text-ink-tertiary font-mono-code text-[12px] w-[60px] flex-shrink-0 mt-0.5">10:15</div>
+<div class="flex-1 ml-md">
+<p class="font-body-main text-body-main text-ink">成功推送 RSS 更新至 群B</p>
+</div>
+<span class="material-symbols-outlined text-status-ok text-[16px]">check_circle</span>
+</div>
+<!-- Event Row 3 -->
+<div class="flex items-start px-lg py-md border-b border-border/30 hover:bg-surface-container-lowest transition-colors">
+<div class="text-ink-tertiary font-mono-code text-[12px] w-[60px] flex-shrink-0 mt-0.5">09:30</div>
+<div class="flex-1 ml-md">
+<p class="font-body-main text-body-main text-ink">模型 deepseek-chat 响应延迟 120ms</p>
+</div>
+<span class="material-symbols-outlined text-ink-tertiary text-[16px]">speed</span>
+</div>
+<!-- Event Row 4 -->
+<div class="flex items-start px-lg py-md border-b border-border/30 hover:bg-surface-container-lowest transition-colors">
+<div class="text-ink-tertiary font-mono-code text-[12px] w-[60px] flex-shrink-0 mt-0.5">09:05</div>
+<div class="flex-1 ml-md">
+<p class="font-body-main text-body-main text-ink">新的待办事项已自动提取 · 群C</p>
+</div>
+<span class="material-symbols-outlined text-ink-tertiary text-[16px]">list_alt</span>
+</div>
+<!-- Event Row 5 -->
+<div class="flex items-start px-lg py-md border-b border-border/30 hover:bg-surface-container-lowest transition-colors">
+<div class="text-ink-tertiary font-mono-code text-[12px] w-[60px] flex-shrink-0 mt-0.5">08:50</div>
+<div class="flex-1 ml-md">
+<p class="font-body-main text-body-main text-ink">系统重启完成，服务恢复</p>
+</div>
+<span class="material-symbols-outlined text-status-ok text-[16px]">settings_backup_restore</span>
+</div>
+<!-- Event Row 6 -->
+<div class="flex items-start px-lg py-md hover:bg-surface-container-lowest transition-colors">
+<div class="text-ink-tertiary font-mono-code text-[12px] w-[60px] flex-shrink-0 mt-0.5">08:00</div>
+<div class="flex-1 ml-md">
+<p class="font-body-main text-body-main text-ink">每日健康检查通过</p>
+</div>
+<span class="material-symbols-outlined text-status-ok text-[16px]">health_and_safety</span>
+</div>
+</div>
+</div>
+<!-- RIGHT: 待确认收件箱 -->
+<div class="lg:col-span-1 bg-accent-soft/20 rounded-xl border border-accent-soft p-lg shadow-level-1 flex flex-col">
+<div class="flex items-center justify-between mb-lg">
+<h2 class="font-section-header text-section-header text-accent-ink flex items-center gap-sm">
+<span class="material-symbols-outlined">inbox</span>
+                                待确认收件箱
+                            </h2>
+<span class="bg-status-warn text-on-primary rounded-full w-6 h-6 flex items-center justify-center font-label-caps text-[11px]">3</span>
+</div>
+<div class="space-y-md flex-1">
+<!-- Inbox Item 1 -->
+<div class="bg-surface rounded-lg p-md shadow-sm border border-border/50">
+<p class="font-body-main text-body-main text-ink mb-sm text-sm line-clamp-2">用户提到了一个新的项目代号 "Project X"，需要记录为新记忆吗？</p>
+<div class="flex gap-sm">
+<button class="flex-1 py-1 px-2 border border-border rounded text-ink-secondary hover:bg-surface-container transition-colors font-body-data text-[12px]">驳回</button>
+<button class="flex-1 py-1 px-2 bg-primary text-on-primary rounded hover:bg-surface-tint transition-colors font-body-data text-[12px]">批准</button>
+</div>
+</div>
+<!-- Inbox Item 2 -->
+<div class="bg-surface rounded-lg p-md shadow-sm border border-border/50">
+<p class="font-body-main text-body-main text-ink mb-sm text-sm line-clamp-2">检测到可能的待办：明天下午三点开会。</p>
+<div class="flex gap-sm">
+<button class="flex-1 py-1 px-2 border border-border rounded text-ink-secondary hover:bg-surface-container transition-colors font-body-data text-[12px]">驳回</button>
+<button class="flex-1 py-1 px-2 bg-primary text-on-primary rounded hover:bg-surface-tint transition-colors font-body-data text-[12px]">批准</button>
+</div>
+</div>
+<!-- Inbox Item 3 -->
+<div class="bg-surface rounded-lg p-md shadow-sm border border-border/50">
+<p class="font-body-main text-body-main text-ink mb-sm text-sm line-clamp-2">RSS源 "Tech News" 有5篇更新，是否推送到主群？</p>
+<div class="flex gap-sm">
+<button class="flex-1 py-1 px-2 border border-border rounded text-ink-secondary hover:bg-surface-container transition-colors font-body-data text-[12px]">驳回</button>
+<button class="flex-1 py-1 px-2 bg-primary text-on-primary rounded hover:bg-surface-tint transition-colors font-body-data text-[12px]">批准</button>
+</div>
+</div>
+</div>
+<a class="mt-lg block text-center text-primary font-body-data text-body-data hover:underline" href="#">
+                            查看全部 →
+                        </a>
+</div>
+</section>
+<!-- 4. BOTTOM: 心跳历史 -->
+<section class="bg-surface rounded-xl border border-border shadow-level-1 p-lg mb-xl">
+<div class="flex items-center justify-between mb-md">
+<h2 class="font-section-header text-section-header text-ink">心跳历史 (24h)</h2>
+<span class="font-caption text-caption text-status-ok flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-status-ok animate-pulse"></span>
+                            当前稳定
+                        </span>
+</div>
+<!-- Sparkline representation -->
+<div class="flex items-end gap-1 h-12 w-full pt-2">
+<!-- Generating a series of vertical bars to simulate a sparkline -->
+<div class="w-full bg-surface-container-highest rounded-t-sm h-[90%] hover:bg-status-ok transition-colors"></div>
+<div class="w-full bg-surface-container-highest rounded-t-sm h-[95%] hover:bg-status-ok transition-colors"></div>
+<div class="w-full bg-surface-container-highest rounded-t-sm h-[85%] hover:bg-status-ok transition-colors"></div>
+<div class="w-full bg-surface-container-highest rounded-t-sm h-[100%] hover:bg-status-ok transition-colors"></div>
+<div class="w-full bg-surface-container-highest rounded-t-sm h-[90%] hover:bg-status-ok transition-colors"></div>
+<div class="w-full bg-surface-container-highest rounded-t-sm h-[95%] hover:bg-status-ok transition-colors"></div>
+<div class="w-full bg-status-warn/30 rounded-t-sm h-[40%] hover:bg-status-warn transition-colors" title="Warning spike"></div>
+<div class="w-full bg-surface-container-highest rounded-t-sm h-[80%] hover:bg-status-ok transition-colors"></div>
+<div class="w-full bg-surface-container-highest rounded-t-sm h-[90%] hover:bg-status-ok transition-colors"></div>
+<div class="w-full bg-surface-container-highest rounded-t-sm h-[100%] hover:bg-status-ok transition-colors"></div>
+<div class="w-full bg-surface-container-highest rounded-t-sm h-[95%] hover:bg-status-ok transition-colors"></div>
+<div class="w-full bg-surface-container-highest rounded-t-sm h-[90%] hover:bg-status-ok transition-colors"></div>
+<div class="w-full bg-surface-container-highest rounded-t-sm h-[100%] hover:bg-status-ok transition-colors"></div>
+<div class="w-full bg-surface-container-highest rounded-t-sm h-[95%] hover:bg-status-ok transition-colors"></div>
+<div class="w-full bg-surface-container-highest rounded-t-sm h-[90%] hover:bg-status-ok transition-colors"></div>
+<div class="w-full bg-surface-container-highest rounded-t-sm h-[85%] hover:bg-status-ok transition-colors"></div>
+<div class="w-full bg-surface-container-highest rounded-t-sm h-[95%] hover:bg-status-ok transition-colors"></div>
+<div class="w-full bg-surface-container-highest rounded-t-sm h-[100%] hover:bg-status-ok transition-colors"></div>
+<div class="w-full bg-surface-container-highest rounded-t-sm h-[90%] hover:bg-status-ok transition-colors"></div>
+<div class="w-full bg-status-ok/60 rounded-t-sm h-[100%] hover:bg-status-ok transition-colors"></div>
+</div>
+</section>
+</div>
+</div>
+</main>
+</body></html>

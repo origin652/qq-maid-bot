@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+
+<html class="h-full antialiased" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>记忆 - Maid Bot Admin Console</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#211a17",
+                        "on-secondary-fixed-variant": "#494742",
+                        "on-error": "#ffffff",
+                        "background": "#fff8f6",
+                        "primary-fixed-dim": "#ffb694",
+                        "on-primary-fixed-variant": "#733514",
+                        "surface-container-highest": "#eedfda",
+                        "inverse-surface": "#372f2b",
+                        "surface-container-lowest": "#ffffff",
+                        "ink": "#2A2520",
+                        "accent-ink": "#8C4A2C",
+                        "on-tertiary-fixed-variant": "#00504f",
+                        "tertiary-fixed-dim": "#76d6d5",
+                        "on-secondary-container": "#67645f",
+                        "on-primary-container": "#662c0a",
+                        "status-err": "#D4584E",
+                        "secondary": "#615e59",
+                        "primary": "#904c29",
+                        "secondary-fixed": "#e7e2db",
+                        "on-surface-variant": "#54433c",
+                        "surface-bright": "#fff8f6",
+                        "primary-fixed": "#ffdbcc",
+                        "surface-dim": "#e6d7d2",
+                        "status-warn": "#D9963E",
+                        "status-ok": "#5AA675",
+                        "on-background": "#211a17",
+                        "tertiary-fixed": "#93f2f1",
+                        "surface-tint": "#904c29",
+                        "on-secondary-fixed": "#1d1b17",
+                        "accent-soft": "#F8E4D6",
+                        "on-error-container": "#93000a",
+                        "outline-variant": "#d9c2b8",
+                        "ink-tertiary": "#9C9082",
+                        "secondary-container": "#e7e2db",
+                        "primary-container": "#e8936a",
+                        "on-primary": "#ffffff",
+                        "surface-container-high": "#f4e5e0",
+                        "outline": "#86736b",
+                        "bg": "#FBF8F4",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed": "#002020",
+                        "inverse-on-surface": "#fdeee8",
+                        "tertiary": "#006a69",
+                        "error-container": "#ffdad6",
+                        "surface": "#FFFFFF",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#fff1eb",
+                        "surface-container": "#faebe5",
+                        "status-info": "#6C94B0",
+                        "on-primary-fixed": "#351000",
+                        "inverse-primary": "#ffb694",
+                        "tertiary-container": "#56b7b6",
+                        "surface-variant": "#eedfda",
+                        "ink-secondary": "#6B6055",
+                        "secondary-fixed-dim": "#cac6bf",
+                        "on-tertiary-container": "#004545",
+                        "border": "#E7DFD4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sidebar-width": "248px",
+                        "lg": "16px",
+                        "md": "12px",
+                        "xxl": "32px",
+                        "xs": "4px",
+                        "max-content-width": "1600px",
+                        "huge": "48px",
+                        "sm": "8px",
+                        "xl": "24px",
+                        "drawer-width": "480px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "section-header": ["Inter"],
+                        "page-title": ["Inter"],
+                        "mono-code": ["JetBrains Mono"],
+                        "label-caps": ["Inter"],
+                        "caption": ["Inter"],
+                        "body-data": ["Inter"],
+                        "display-metric": ["Inter"],
+                        "body-main": ["Inter"]
+                    },
+                    "fontSize": {
+                        "section-header": ["16px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "page-title": ["24px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "mono-code": ["13px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "1.2", "letterSpacing": "0.04em", "fontWeight": "600" }],
+                        "caption": ["12px", { "lineHeight": "1.4", "fontWeight": "400" }],
+                        "body-data": ["14px", { "lineHeight": "1.5", "fontWeight": "500" }],
+                        "display-metric": ["28px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "body-main": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-bg text-on-surface h-full flex overflow-hidden font-body-main selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar -->
+<nav class="w-[248px] h-screen fixed left-0 top-0 flex flex-col py-xl px-md shadow-sm dark:shadow-none bg-surface dark:bg-surface-dim z-30">
+<!-- Brand -->
+<div class="flex items-center gap-md px-md mb-xxl cursor-pointer group">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0 group-hover:bg-primary-fixed transition-colors duration-300">
+<span class="material-symbols-outlined text-primary text-[24px]">face_2</span>
+</div>
+<div>
+<h1 class="font-page-title text-page-title text-primary dark:text-primary-fixed-dim font-bold tracking-tight">Maid Bot</h1>
+<p class="font-caption text-caption text-ink-secondary mt-xs">小女仆 · Console</p>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<div class="flex-1 overflow-y-auto space-y-sm px-xs">
+<a class="flex items-center gap-md px-md py-md rounded-lg text-ink-secondary dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-data text-body-data">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-md py-md rounded-lg text-ink-secondary dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-body-data text-body-data">Bots</span>
+</a>
+<a class="flex items-center gap-md px-md py-md rounded-lg text-ink-secondary dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-body-data text-body-data">Tasks</span>
+</a>
+<div class="pt-md pb-xs px-md">
+<p class="font-label-caps text-label-caps text-ink-tertiary uppercase tracking-wider">资源 (Resources)</p>
+</div>
+<a class="flex items-center gap-md px-md py-md rounded-lg text-primary dark:text-primary-fixed-dim font-bold bg-surface-container-low dark:bg-surface-container-high border-r-2 border-primary active:scale-[0.98] transition-transform" href="#">
+<span class="material-symbols-outlined filled">memory</span>
+<span class="font-body-data text-body-data">记忆 (Memories)</span>
+</a>
+<a class="flex items-center gap-md px-md py-md rounded-lg text-ink-secondary dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="font-body-data text-body-data">Analytics</span>
+</a>
+<a class="flex items-center gap-md px-md py-md rounded-lg text-ink-secondary dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-data text-body-data">Settings</span>
+</a>
+</div>
+<!-- Footer / CTA -->
+<div class="mt-auto pt-lg border-t border-border/50 px-xs space-y-sm">
+<button class="w-full flex items-center justify-center gap-sm bg-primary text-on-primary py-md rounded-lg hover:bg-surface-tint hover:shadow-sm transition-all duration-200 active:scale-[0.98] font-body-data text-body-data font-semibold">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                New Resource
+            </button>
+<a class="flex items-center gap-md px-md py-md rounded-lg text-ink-secondary hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-body-data text-body-data">Support</span>
+</a>
+<a class="flex items-center gap-md px-md py-md rounded-lg text-ink-secondary hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-body-data text-body-data">Sign Out</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="ml-[248px] flex-1 h-screen overflow-hidden flex flex-col relative w-[calc(100%-248px)]">
+<!-- TopAppBar -->
+<header class="h-16 flex justify-between items-center px-xl w-full max-w-max-content-width mx-auto bg-background dark:bg-background z-20 sticky top-0">
+<div class="flex items-center gap-lg">
+<h2 class="font-section-header text-section-header text-on-surface dark:text-on-surface">记忆管理</h2>
+</div>
+<div class="flex items-center gap-xl">
+<!-- Search -->
+<div class="relative group hidden md:block w-64">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-ink-tertiary group-focus-within:text-primary transition-colors text-[20px]">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full py-2 pl-10 pr-4 font-body-main text-body-main text-on-surface placeholder:text-ink-tertiary focus:ring-2 focus:ring-primary/20 focus:bg-surface transition-all" placeholder="搜索记忆内容、作用域..." type="text"/>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-2 text-ink-secondary hover:text-primary hover:bg-surface-container-low rounded-full transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-primary rounded-full ring-2 ring-background"></span>
+</button>
+<button class="p-2 text-ink-secondary hover:text-primary hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Page Canvas -->
+<div class="flex-1 overflow-y-auto p-xl w-full max-w-max-content-width mx-auto pb-32">
+<!-- Toolbar -->
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-lg gap-md">
+<div class="flex flex-wrap items-center gap-sm">
+<button class="px-md py-1.5 rounded-full bg-surface-container-high text-on-surface font-body-data text-body-data text-sm font-semibold shadow-sm border border-border/50">
+                        全部
+                    </button>
+<button class="px-md py-1.5 rounded-full bg-surface text-ink-secondary hover:bg-surface-container-low border border-transparent hover:border-border/50 font-body-data text-body-data text-sm transition-colors">
+                        已确认
+                    </button>
+<button class="px-md py-1.5 rounded-full bg-surface text-ink-secondary hover:bg-surface-container-low border border-transparent hover:border-border/50 font-body-data text-body-data text-sm transition-colors flex items-center gap-1.5">
+                        待确认 <span class="bg-status-warn text-white text-[10px] px-1.5 py-0.5 rounded-full font-bold">2</span>
+</button>
+<button class="px-md py-1.5 rounded-full bg-surface text-ink-secondary hover:bg-surface-container-low border border-transparent hover:border-border/50 font-body-data text-body-data text-sm transition-colors flex items-center gap-xs">
+                        按作用域 <span class="material-symbols-outlined text-[16px]">arrow_drop_down</span>
+</button>
+</div>
+<button class="flex items-center gap-sm bg-surface-tint text-on-primary px-4 py-2 rounded-lg font-body-data text-body-data font-semibold hover:bg-primary shadow-sm transition-colors active:scale-95">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+                    新增记忆草稿
+                </button>
+</div>
+<!-- Table Container -->
+<div class="bg-surface rounded-[16px] border border-border shadow-sm overflow-hidden flex flex-col relative">
+<!-- Header -->
+<div class="grid grid-cols-12 gap-md px-lg py-md border-b border-border bg-surface-container-lowest font-label-caps text-label-caps text-ink-secondary items-center">
+<div class="col-span-2">状态</div>
+<div class="col-span-5">记忆内容</div>
+<div class="col-span-2">作用域</div>
+<div class="col-span-2">创建时间</div>
+<div class="col-span-1 text-right">操作</div>
+</div>
+<!-- Rows -->
+<div class="divide-y divide-border/60">
+<!-- Row 1: 待确认 (Highlighted) -->
+<div class="grid grid-cols-12 gap-md px-lg py-md items-center hover:bg-surface-container-low transition-colors group relative bg-surface-container-lowest">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary-container rounded-r-full"></div>
+<div class="col-span-2 flex items-center">
+<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-surface-container-high text-status-warn font-body-data text-[13px] font-medium border border-status-warn/20">
+<span class="w-1.5 h-1.5 rounded-full bg-status-warn"></span>
+                                待确认
+                            </span>
+</div>
+<div class="col-span-5 pr-md">
+<p class="font-body-main text-body-main text-on-surface line-clamp-2 leading-relaxed">用户表示他比较喜欢喝温水，不太喜欢冰的饮料，尤其是咖啡要加双倍糖。</p>
+</div>
+<div class="col-span-2">
+<span class="font-mono-code text-mono-code text-ink-secondary bg-surface-container px-1.5 py-0.5 rounded border border-border/50">user_491</span>
+</div>
+<div class="col-span-2 text-ink-tertiary font-mono-code text-[12px]">
+                            2023-10-24<br/>14:32:01
+                        </div>
+<div class="col-span-1 flex justify-end gap-sm opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 text-status-ok hover:bg-surface-container-high rounded transition-colors" title="确认">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+</button>
+<button class="p-1.5 text-ink-secondary hover:text-primary hover:bg-surface-container-high rounded transition-colors" title="编辑">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+</div>
+</div>
+<!-- Row 2: 已确认 -->
+<div class="grid grid-cols-12 gap-md px-lg py-md items-center hover:bg-surface-container-low transition-colors group">
+<div class="col-span-2 flex items-center">
+<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-surface text-status-ok font-body-data text-[13px] font-medium border border-status-ok/20">
+<span class="w-1.5 h-1.5 rounded-full bg-status-ok"></span>
+                                已确认
+                            </span>
+</div>
+<div class="col-span-5 pr-md">
+<p class="font-body-main text-body-main text-ink-secondary line-clamp-2 leading-relaxed">用户的默认收货地址是北京市海淀区中关村大街1号院。</p>
+</div>
+<div class="col-span-2">
+<span class="font-mono-code text-mono-code text-ink-secondary bg-surface-container px-1.5 py-0.5 rounded border border-border/50">user_491</span>
+</div>
+<div class="col-span-2 text-ink-tertiary font-mono-code text-[12px]">
+                            2023-10-23<br/>09:15:44
+                        </div>
+<div class="col-span-1 flex justify-end gap-sm opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 text-ink-secondary hover:text-primary hover:bg-surface-container-high rounded transition-colors" title="编辑">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+</div>
+</div>
+<!-- Row 3: 待确认 (Highlighted) -->
+<div class="grid grid-cols-12 gap-md px-lg py-md items-center hover:bg-surface-container-low transition-colors group relative bg-surface-container-lowest">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary-container rounded-r-full"></div>
+<div class="col-span-2 flex items-center">
+<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-surface-container-high text-status-warn font-body-data text-[13px] font-medium border border-status-warn/20">
+<span class="w-1.5 h-1.5 rounded-full bg-status-warn"></span>
+                                待确认
+                            </span>
+</div>
+<div class="col-span-5 pr-md">
+<p class="font-body-main text-body-main text-on-surface line-clamp-2 leading-relaxed">系统全局：每日凌晨3点进行数据备份清理，保留最近7天的日志。</p>
+</div>
+<div class="col-span-2">
+<span class="font-mono-code text-mono-code text-primary bg-primary-fixed/30 px-1.5 py-0.5 rounded border border-primary-fixed">global</span>
+</div>
+<div class="col-span-2 text-ink-tertiary font-mono-code text-[12px]">
+                            2023-10-22<br/>18:45:12
+                        </div>
+<div class="col-span-1 flex justify-end gap-sm opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 text-status-ok hover:bg-surface-container-high rounded transition-colors" title="确认">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+</button>
+<button class="p-1.5 text-ink-secondary hover:text-primary hover:bg-surface-container-high rounded transition-colors" title="编辑">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Contextual Note -->
+<div class="mt-lg flex items-start gap-sm text-ink-tertiary">
+<span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5">info</span>
+<p class="font-caption text-caption">记忆需确认后才写入长期记忆；普通聊天不会自动写记忆，小女仆会在此处为你整理草稿。</p>
+</div>
+</div>
+</main>
+<!-- Overlay / Scrim -->
+<div class="fixed inset-0 bg-ink/20 backdrop-blur-[1px] z-40 transition-opacity duration-300"></div>
+<!-- Right Drawer: Edit Draft -->
+<aside class="fixed right-0 top-0 h-screen w-full max-w-[520px] bg-surface shadow-[-16px_0_48px_rgba(42,37,32,0.1)] z-50 flex flex-col transform transition-transform duration-300 border-l border-border/50">
+<!-- Drawer Header -->
+<div class="px-xl py-lg border-b border-border flex justify-between items-center bg-surface-bright">
+<div>
+<h3 class="font-section-header text-section-header text-on-surface">编辑记忆草稿</h3>
+<p class="font-caption text-caption text-ink-secondary mt-1">审核并完善即将写入的记忆内容</p>
+</div>
+<button class="p-2 text-ink-secondary hover:text-primary hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Drawer Body -->
+<div class="flex-1 overflow-y-auto p-xl space-y-xl bg-surface-container-lowest">
+<!-- Form Group: Content -->
+<div class="space-y-sm">
+<label class="block font-body-data text-body-data text-on-surface font-medium">记忆内容</label>
+<textarea class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-md font-body-main text-body-main text-on-surface focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all resize-none shadow-sm" placeholder="输入你想让小女仆记住的内容..." rows="4">用户表示他比较喜欢喝温水，不太喜欢冰的饮料，尤其是咖啡要加双倍糖。</textarea>
+<p class="font-caption text-caption text-ink-tertiary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">psychology</span>
+                    小提示：尽量使用客观、陈述性的语言。
+                </p>
+</div>
+<!-- Form Group: Scope -->
+<div class="space-y-sm">
+<label class="block font-body-data text-body-data text-on-surface font-medium">作用域 (Scope)</label>
+<div class="relative">
+<select class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-md font-mono-code text-mono-code text-on-surface appearance-none focus:ring-2 focus:ring-primary/20 focus:border-primary shadow-sm">
+<option selected="" value="user_491">user_491</option>
+<option value="global">global (全局)</option>
+<option value="session_xyz">session (当前会话)</option>
+</select>
+<span class="material-symbols-outlined absolute right-md top-1/2 -translate-y-1/2 text-ink-secondary pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Form Group: Notes -->
+<div class="space-y-sm">
+<label class="block font-body-data text-body-data text-on-surface font-medium flex justify-between">
+<span>内部注释</span>
+<span class="text-ink-tertiary font-normal text-xs">可选</span>
+</label>
+<textarea class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-md font-body-main text-body-main text-on-surface focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all resize-none shadow-sm" placeholder="添加一些只有管理员可见的备忘..." rows="2"></textarea>
+</div>
+</div>
+<!-- Drawer Footer -->
+<div class="px-xl py-lg border-t border-border bg-surface-bright flex justify-end gap-md">
+<button class="px-6 py-2.5 rounded-lg border border-outline-variant text-ink-secondary hover:bg-surface-container-low font-body-data text-body-data font-medium transition-colors">
+                取消
+            </button>
+<button class="px-6 py-2.5 rounded-lg bg-primary text-on-primary hover:bg-surface-tint shadow-sm font-body-data text-body-data font-medium transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">save</span>
+                保存并确认
+            </button>
+</div>
+</aside>
+</body></html>
