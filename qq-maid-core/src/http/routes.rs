@@ -73,12 +73,56 @@ pub struct AppState {
 /// 构建 Axum 路由树，注册所有 HTTP 端点。
 pub fn build_router(state: AppState) -> Router {
     let console_enabled = state.config.web_console_enabled;
+    let management_enabled = state.config.admin_management_token.is_some();
     let router = Router::new().route("/healthz", get(healthz));
     let router = if console_enabled {
         router.route("/console/", get(console_index)).route(
             "/api/v1/markdown/render",
             post(markdown_render).options(markdown_render_preflight),
         )
+    } else {
+        router
+    };
+    // 受控管理通路：仅在 ADMIN_MANAGEMENT_TOKEN 非空时注册。
+    // 只读 GET 返回跨隔离列表；写操作 POST/PATCH/DELETE 一律 501 Not Implemented。
+    let router = if management_enabled {
+        router
+            .route("/api/v1/management/health", get(management_health))
+            .route(
+                "/api/v1/management/todos",
+                get(management_list_todos)
+                    .post(management_not_implemented)
+                    .patch(management_not_implemented)
+                    .delete(management_not_implemented),
+            )
+            .route(
+                "/api/v1/management/memories",
+                get(management_list_memories)
+                    .post(management_not_implemented)
+                    .patch(management_not_implemented)
+                    .delete(management_not_implemented),
+            )
+            .route(
+                "/api/v1/management/rss",
+                get(management_list_rss)
+                    .post(management_not_implemented)
+                    .patch(management_not_implemented)
+                    .delete(management_not_implemented),
+            )
+            .route(
+                "/api/v1/management/sessions",
+                get(management_list_sessions)
+                    .post(management_not_implemented)
+                    .patch(management_not_implemented)
+                    .delete(management_not_implemented),
+            )
+            .route(
+                "/api/v1/management/providers",
+                get(management_list_providers)
+                    .post(management_not_implemented)
+                    .patch(management_not_implemented)
+                    .delete(management_not_implemented),
+            )
     } else {
         router
     };
@@ -159,6 +203,213 @@ async fn markdown_render_preflight(State(state): State<AppState>, headers: Heade
     // 跨站 `application/json` 请求会先发 OPTIONS 预检；这里必须显式返回允许的方法
     // 和请求头，否则 allowlist origin 仍会被浏览器拦下。
     with_console_preflight_cors(StatusCode::NO_CONTENT.into_response(), &state, &headers)
+}
+
+// === 受控管理通路 ===
+//
+// 以下 handler 仅在线 `ADMIN_MANAGEMENT_TOKEN` 非空时由 `build_router` 注册。
+// 所有请求必须携带匹配的 `Authorization: Bearer <token>`，否则返回 401。
+// 写操作（POST/PATCH/DELETE）统一返回 501 Not Implemented，不实现业务写、
+// 不绕过 `CoreService` 现有确认流程。
+
+/// 校验管理员 Token。返回 `Err(Response)` 表示鉴权失败应直接返回。
+#[allow(clippy::result_large_err)]
+fn require_admin_token(state: &AppState, headers: &HeaderMap) -> Result<(), Response> {
+    let Some(expected) = state.config.admin_management_token.as_deref() else {
+        return Err((
+            StatusCode::SERVICE_UNAVAILABLE,
+            Json(json!({"ok": false, "error": "management disabled"})),
+        )
+            .into_response());
+    };
+    let provided = headers
+        .get(header::AUTHORIZATION)
+        .and_then(|v| v.to_str().ok())
+        .and_then(|a| a.strip_prefix("Bearer "))
+        .map(str::trim);
+    match provided {
+        Some(t) if t == expected => Ok(()),
+        _ => Err((
+            StatusCode::UNAUTHORIZED,
+            Json(json!({"ok": false, "error": "unauthorized"})),
+        )
+            .into_response()),
+    }
+}
+
+/// 写操作统一回 501，明示该通路当前不实现业务写、不绕过 CoreService 确认流程。
+async fn management_not_implemented() -> Response {
+    (
+        StatusCode::NOT_IMPLEMENTED,
+        Json(json!({
+            "ok": false,
+            "error": "not implemented",
+            "hint": "写操作请走聊天指令（/todo、/memory、/rss）走原确认流程"
+        })),
+    )
+        .into_response()
+}
+
+/// 管理通路心跳：返回当前 Provider/Model，便于面板确认鉴权与上游状态。
+async fn management_health(State(state): State<AppState>, headers: HeaderMap) -> Response {
+    if let Err(denied) = require_admin_token(&state, &headers) {
+        return denied;
+    }
+    Json(json!({
+        "ok": true,
+        "provider": state.provider.name(),
+        "model": state.provider.model(),
+        "stream": state.provider.stream_enabled(),
+        "upstream": state.upstream_status.snapshot(),
+    }))
+    .into_response()
+}
+
+/// 脱敏：把超过 4 字节的 ID 保留前 4 字节 + `***`，否则统一返回 `***`。
+/// 用于跨隔离只读路由的 user_id / group_id / guild_id / channel_id / target_id 字段。
+fn mask_id_value(s: &str) -> String {
+    let s = s.trim();
+    if s.is_empty() {
+        return String::new();
+    }
+    if s.len() <= 4 {
+        return "***".to_owned();
+    }
+    let (head, _) = s.split_at(4);
+    format!("{head}***")
+}
+
+/// 递归脱敏 JSON 值中的隔离 ID 字段，遵守管理通路「不返回完整 openid/群 ID」约束。
+fn mask_ids_in_value(v: &mut serde_json::Value) {
+    match v {
+        serde_json::Value::Object(map) => {
+            for (key, val) in map.iter_mut() {
+                if matches!(
+                    key.as_str(),
+                    "user_id" | "group_id" | "guild_id" | "channel_id" | "target_id"
+                ) {
+                    if let serde_json::Value::String(s) = val {
+                        *s = mask_id_value(s);
+                    }
+                } else {
+                    mask_ids_in_value(val);
+                }
+            }
+        }
+        serde_json::Value::Array(arr) => {
+            for v in arr {
+                mask_ids_in_value(v);
+            }
+        }
+        _ => {}
+    }
+}
+
+/// 把一个可序列化对象转成脱敏后的 JSON Value。
+fn masked_json_value<T: serde::Serialize>(item: &T) -> serde_json::Value {
+    let mut value = serde_json::to_value(item).unwrap_or(serde_json::Value::Null);
+    mask_ids_in_value(&mut value);
+    value
+}
+
+/// 待办列表：跨 owner/scope 全量，user_id 脱敏。
+async fn management_list_todos(State(state): State<AppState>, headers: HeaderMap) -> Response {
+    if let Err(denied) = require_admin_token(&state, &headers) {
+        return denied;
+    }
+    match state.todo_store.list_all_admin() {
+        Ok(items) => {
+            let masked: Vec<_> = items.iter().map(masked_json_value).collect();
+            Json(json!({"ok": true, "items": masked})).into_response()
+        }
+        Err(e) => (
+            StatusCode::INTERNAL_SERVER_ERROR,
+            Json(json!({"ok": false, "error": format!("{}: {}", e.code(), e.message())})),
+        )
+            .into_response(),
+    }
+}
+
+/// 记忆列表：跨 scope 全量，user_id/group_id 脱敏，`source_text` 不返回（更接近聊天原文）。
+async fn management_list_memories(State(state): State<AppState>, headers: HeaderMap) -> Response {
+    if let Err(denied) = require_admin_token(&state, &headers) {
+        return denied;
+    }
+    match state.memory_store.list_all_admin() {
+        Ok(items) => {
+            let masked: Vec<_> = items
+                .iter()
+                .map(|item| {
+                    let mut v = masked_json_value(item);
+                    if let serde_json::Value::Object(map) = &mut v {
+                        map.remove("source_text");
+                    }
+                    v
+                })
+                .collect();
+            Json(json!({"ok": true, "items": masked})).into_response()
+        }
+        Err(e) => (
+            StatusCode::INTERNAL_SERVER_ERROR,
+            Json(json!({"ok": false, "error": format!("{}: {}", e.code(), e.message())})),
+        )
+            .into_response(),
+    }
+}
+
+/// RSS 订阅列表：跨 scope 全量，`target_id`（推送目标原始 ID）脱敏。
+async fn management_list_rss(State(state): State<AppState>, headers: HeaderMap) -> Response {
+    if let Err(denied) = require_admin_token(&state, &headers) {
+        return denied;
+    }
+    match state.rss_store.list_all_admin() {
+        Ok(items) => {
+            let masked: Vec<_> = items.iter().map(masked_json_value).collect();
+            Json(json!({"ok": true, "items": masked})).into_response()
+        }
+        Err(e) => (
+            StatusCode::INTERNAL_SERVER_ERROR,
+            Json(json!({"ok": false, "error": e.to_string()})),
+        )
+            .into_response(),
+    }
+}
+
+/// 会话列表：跨 scope 全量元数据，不含消息正文与 state_json；
+/// user_id/group_id/guild_id/channel_id 脱敏。
+async fn management_list_sessions(State(state): State<AppState>, headers: HeaderMap) -> Response {
+    if let Err(denied) = require_admin_token(&state, &headers) {
+        return denied;
+    }
+    match state.session_store.list_all_admin() {
+        Ok(items) => {
+            let masked: Vec<_> = items.iter().map(masked_json_value).collect();
+            Json(json!({"ok": true, "items": masked})).into_response()
+        }
+        Err(e) => (
+            StatusCode::INTERNAL_SERVER_ERROR,
+            Json(json!({"ok": false, "error": e.to_string()})),
+        )
+            .into_response(),
+    }
+}
+
+/// Provider 列表：当前进程实际只有一个 `DynLlmProvider`（可含内部 fallback），
+/// 这里如实返回单个活动 Provider 的脱敏状态，不伪造多 Provider。
+async fn management_list_providers(State(state): State<AppState>, headers: HeaderMap) -> Response {
+    if let Err(denied) = require_admin_token(&state, &headers) {
+        return denied;
+    }
+    Json(json!({
+        "ok": true,
+        "items": [{
+            "name": state.provider.name(),
+            "model": state.provider.model(),
+            "stream": state.provider.stream_enabled(),
+            "upstream": state.upstream_status.snapshot(),
+        }],
+    }))
+    .into_response()
 }
 
 fn render_markdown_html(markdown: &str) -> String {
@@ -580,6 +831,7 @@ mod tests {
                 qweather_api_host: "https://api.qweather.com".to_owned(),
                 qweather_geo_host: "https://geoapi.qweather.com".to_owned(),
                 web_console_enabled: false,
+                admin_management_token: None,
                 web_console_allowed_origins: Vec::new(),
             },
             provider,
@@ -611,6 +863,38 @@ mod tests {
         accept: Option<&str>,
     ) -> (axum::http::StatusCode, axum::http::HeaderMap, Vec<u8>) {
         request_raw_response_with_origin(state, method, path, value, accept, None).await
+    }
+
+    /// 带可选 `Authorization` 头的请求 helper，用于受控管理通路鉴权测试。
+    async fn request_raw_response_with_auth(
+        state: AppState,
+        method: &str,
+        path: &str,
+        value: Option<serde_json::Value>,
+        auth: Option<&str>,
+    ) -> (axum::http::StatusCode, serde_json::Value) {
+        let app = build_router(state);
+        let mut builder = axum::http::Request::builder()
+            .method(method)
+            .uri(path)
+            .header("content-type", "application/json");
+        if let Some(auth) = auth {
+            builder = builder.header("authorization", auth);
+        }
+        let body = value
+            .map(|value| Body::from(value.to_string()))
+            .unwrap_or_else(Body::empty);
+        let response = app.oneshot(builder.body(body).unwrap()).await.unwrap();
+        let status = response.status();
+        let body = response
+            .into_body()
+            .collect()
+            .await
+            .unwrap()
+            .to_bytes()
+            .to_vec();
+        let json = serde_json::from_slice(&body).unwrap_or_else(|_| json!({}));
+        (status, json)
     }
 
     async fn request_raw_response_with_origin(
@@ -967,6 +1251,128 @@ mod tests {
         ] {
             let (status, _json) = request_response(test_state(), method, path, body).await;
             assert_eq!(status, axum::http::StatusCode::NOT_FOUND, "{method} {path}");
+        }
+        Ok(())
+    }
+
+    // === 受控管理通路测试 ===
+
+    /// 默认未配置 `ADMIN_MANAGEMENT_TOKEN` 时，整组管理路由不注册，返回 404。
+    #[tokio::test]
+    async fn management_routes_not_registered_when_token_absent() -> Result<(), Infallible> {
+        let state = test_state();
+        assert!(state.config.admin_management_token.is_none());
+        let (status, _json) =
+            request_raw_response_with_auth(state, "GET", "/api/v1/management/health", None, None)
+                .await;
+        assert_eq!(status, axum::http::StatusCode::NOT_FOUND);
+        Ok(())
+    }
+
+    /// 配置了 Token 但请求未携带 Authorization → 401。
+    #[tokio::test]
+    async fn management_rejects_missing_authorization() -> Result<(), Infallible> {
+        let mut state = test_state();
+        state.config.admin_management_token = Some("test-admin-token".to_owned());
+        let (status, json) =
+            request_raw_response_with_auth(state, "GET", "/api/v1/management/health", None, None)
+                .await;
+        assert_eq!(status, axum::http::StatusCode::UNAUTHORIZED);
+        assert_eq!(json.get("ok").and_then(|v| v.as_bool()), Some(false));
+        Ok(())
+    }
+
+    /// 配置了 Token 但 Bearer 值不匹配 → 401。
+    #[tokio::test]
+    async fn management_rejects_wrong_token() -> Result<(), Infallible> {
+        let mut state = test_state();
+        state.config.admin_management_token = Some("test-admin-token".to_owned());
+        let (status, _json) = request_raw_response_with_auth(
+            state,
+            "GET",
+            "/api/v1/management/health",
+            None,
+            Some("Bearer wrong-token"),
+        )
+        .await;
+        assert_eq!(status, axum::http::StatusCode::UNAUTHORIZED);
+        Ok(())
+    }
+
+    /// 正确 Bearer Token → 200 且返回 Provider 信息。
+    #[tokio::test]
+    async fn management_health_with_correct_token() -> Result<(), Infallible> {
+        let mut state = test_state();
+        state.config.admin_management_token = Some("test-admin-token".to_owned());
+        let (status, json) = request_raw_response_with_auth(
+            state,
+            "GET",
+            "/api/v1/management/health",
+            None,
+            Some("Bearer test-admin-token"),
+        )
+        .await;
+        assert_eq!(status, axum::http::StatusCode::OK);
+        assert_eq!(json.get("ok").and_then(|v| v.as_bool()), Some(true));
+        assert!(json.get("provider").is_some());
+        Ok(())
+    }
+
+    /// 写操作统一返回 501，即使鉴权通过也不实现业务写。
+    #[tokio::test]
+    async fn management_write_returns_not_implemented() -> Result<(), Infallible> {
+        let mut state = test_state();
+        state.config.admin_management_token = Some("test-admin-token".to_owned());
+        for (method, path) in [
+            ("POST", "/api/v1/management/todos"),
+            ("PATCH", "/api/v1/management/todos"),
+            ("DELETE", "/api/v1/management/todos"),
+            ("POST", "/api/v1/management/memories"),
+            ("POST", "/api/v1/management/rss"),
+            ("POST", "/api/v1/management/sessions"),
+            ("POST", "/api/v1/management/providers"),
+        ] {
+            let (status, json) = request_raw_response_with_auth(
+                state.clone(),
+                method,
+                path,
+                Some(json!({})),
+                Some("Bearer test-admin-token"),
+            )
+            .await;
+            assert_eq!(
+                status,
+                axum::http::StatusCode::NOT_IMPLEMENTED,
+                "{method} {path}"
+            );
+            assert_eq!(json.get("ok").and_then(|v| v.as_bool()), Some(false));
+        }
+        Ok(())
+    }
+
+    /// 只读资源列表鉴权通过后返回 200 与 items 数组（空库也应为空数组）。
+    #[tokio::test]
+    async fn management_list_endpoints_return_items() -> Result<(), Infallible> {
+        let mut state = test_state();
+        state.config.admin_management_token = Some("test-admin-token".to_owned());
+        for path in [
+            "/api/v1/management/todos",
+            "/api/v1/management/memories",
+            "/api/v1/management/rss",
+            "/api/v1/management/sessions",
+            "/api/v1/management/providers",
+        ] {
+            let (status, json) = request_raw_response_with_auth(
+                state.clone(),
+                "GET",
+                path,
+                None,
+                Some("Bearer test-admin-token"),
+            )
+            .await;
+            assert_eq!(status, axum::http::StatusCode::OK, "GET {path}");
+            assert_eq!(json.get("ok").and_then(|v| v.as_bool()), Some(true));
+            assert!(json.get("items").map(|v| v.is_array()).unwrap_or(false));
         }
         Ok(())
     }

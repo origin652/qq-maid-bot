@@ -1277,6 +1277,7 @@ fn test_state_with_group_tool_calling(
             qweather_api_host: "https://api.qweather.com".to_owned(),
             qweather_geo_host: "https://geoapi.qweather.com".to_owned(),
             web_console_enabled: false,
+            admin_management_token: None,
             web_console_allowed_origins: Vec::new(),
         },
         provider: observe_provider(Arc::new(provider), upstream_status.clone()),

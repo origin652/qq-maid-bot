@@ -45,7 +45,7 @@ qq-maid-common / reqwest / serde / tokio
 
 * 默认做小改动，保持用户可见行为稳定；不要未经要求重写架构、迁移运行路径或引入大依赖。
 * 不要恢复 Python 接入层、adapter、fallback、本地 LLM / 查询 / 记忆 / session / 命令 / prompt 入口。
-* 不要恢复独立 HTTP `/query`、HTTP `/memory`、`/v1/chat` 等旧入口；Rust HTTP 层只保留外部运维和控制台能力。
+* 不要恢复独立 HTTP `/query`、HTTP `/memory`、`/v1/chat` 等旧入口；Rust HTTP 层只保留外部运维、控制台能力，以及受控管理通路（见下「受控管理通路」）。
 * 不要吞错误、返回空字符串或只生成成功文案来伪造成功状态；工具、构建、测试和发送结果必须以真实返回为准。
 * 新增或修改代码时补充必要中文注释，并保留说明业务背景、边界条件、兼容原因、安全要求或设计意图的有效注释。
 * 修改已有逻辑时同步检查附近注释是否仍准确；只有注释明显错误、重复或失去意义时才删除。
@@ -67,6 +67,18 @@ qq-maid-common / reqwest / serde / tokio
 * C2C 流式发送首帧成功后，本轮回复归同一个 QQ stream 所有；中间帧或最终帧失败不得再补发第二条普通全文。
 * 日志和诊断输出默认脱敏，不记录 QQ raw event envelope、Authorization header、AppSecret、token、完整 openid、群 ID 或聊天正文。`scripts/diagnose-network.sh` 只能打印 secret 是否存在、脱敏后的 ID/URL、代理和公网出口检查结果。
 * 通用日期、时间和时区语义优先复用 `qq-maid-common/src/time_context/`。
+
+## 受控管理通路
+
+为给后续管理面板提供后端依赖，`qq-maid-core` HTTP 层新增一组受管理员 Token 保护的只读管理 API：仅在线 `ADMIN_MANAGEMENT_TOKEN` 非空时注册，路由前缀 `/api/v1/management/`，请求必须携带匹配的 `Authorization: Bearer <token>`。该通路不替代也不复用旧 HTTP `/query`、HTTP `/memory`、`/v1/chat` 等入口；写操作（`POST` / `PATCH` / `DELETE`）当前一律返回 501 Not Implemented，不实现业务写、不绕过 `CoreService` 现有确认流程。
+
+* 管理通路默认关闭：`ADMIN_MANAGEMENT_TOKEN` 为空时 `build_router` 不注册任何 `/api/v1/management/` 路由，行为与未新增该特性一致。
+* 鉴权边界：管理员 Token 即信任边界。该通路允许跨 `owner_key` / `scope_key` 俯瞰全平台只读数据，与原「店铺范围内不串号」隔离设计方向相反，依赖管理员可信前提。
+* 只读方法命名约定：为各 Store 新增的跨隔离只读方法以 `_admin` 结尾（如 `list_all_admin`），明确标记为仅供管理通路调用；普通业务路径不得调用这些方法。
+* 脱敏不变：跨隔离只读路由的返回值仍遵守默认脱敏，不返回 `APP_DB_FILE` 路径、完整 openid、群 ID 或聊天正文。
+* 复用优先：新增只读方法优先复用现有查询/序列化helper；不新增 migration、不改表结构、不改 schema 兑现逻辑。
+* 安全约束仍适用：不吞错、不伪造 success；该通路不引入任何真实写人。
+* 受控管理通路受 AGENTS.md 约束，新增需同步修订本节。
 
 ## 测试与检查
 

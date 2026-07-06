@@ -354,6 +354,26 @@ impl MemoryStore {
         list_unlocked(&conn, &query)
     }
 
+    /// 仅供受控管理通路：跨 scope/user/group 列出全部记忆。
+    ///
+    /// 以全空过滤条件调用 `list_unlocked`，返回全平台所有记忆记录。
+    /// 仅用于管理员 Token 鉴权后的只读管理 API；普通业务路径不得调用，
+    /// 以免破坏原 scope/user/group 隔离设计。返回内容仍走默认脱敏。
+    pub fn list_all_admin(&self) -> Result<Vec<MemoryRecord>, MemoryError> {
+        let conn = self.connection()?;
+        list_unlocked(
+            &conn,
+            &ListMemoryQuery {
+                limit: Some(1000),
+                q: None,
+                scope: None,
+                memory_type: None,
+                user_id: None,
+                group_id: None,
+            },
+        )
+    }
+
     /// 按明确访问边界列出记忆；ID 前缀解析、管理和注入路径都应先限定这里。
     pub fn list_scoped(&self, query: ScopedMemoryQuery) -> Result<Vec<MemoryRecord>, MemoryError> {
         let conn = self.connection()?;

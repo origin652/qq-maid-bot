@@ -244,6 +244,11 @@ pub struct AppConfig {
     pub web_console_enabled: bool,
     /// 控制台跨域 allowlist；为空时仅同源访问。
     pub web_console_allowed_origins: Vec<String>,
+    /// 受控管理通路的管理员 Token。
+    ///
+    /// 仅在设置为非空值时，`build_router` 才会注册 `/api/v1/management/` 只读路由；
+    /// 为空时整组管理通路不注册，行为与未新增该特性一致。
+    pub admin_management_token: Option<String>,
 }
 
 impl AppConfig {
@@ -283,6 +288,7 @@ impl AppConfig {
             configured_qweather_api_host.unwrap_or_else(default_qweather_api_host);
 
         let configured_prompt_dir = env_optional("PROMPT_DIR");
+        let web_console_enabled = env_bool("WEB_CONSOLE_ENABLED", false)?;
         let web_console_allowed_origins = env_list("WEB_CONSOLE_ALLOWED_ORIGINS");
         let context_budget = context_budget_from_env()?;
         let tool_result_max_chars = env_u64_bounded_range(
@@ -392,8 +398,10 @@ impl AppConfig {
             qweather_api_key,
             qweather_api_host,
             qweather_geo_host,
-            web_console_enabled: env_bool("WEB_CONSOLE_ENABLED", false)?,
+            web_console_enabled,
             web_console_allowed_origins,
+            admin_management_token: env_optional("ADMIN_MANAGEMENT_TOKEN")
+                .filter(|t| !t.trim().is_empty()),
         })
     }
 

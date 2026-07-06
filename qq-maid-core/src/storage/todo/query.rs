@@ -99,6 +99,27 @@ pub(super) fn query_items_by_owner_scopes_and_status(
     collect_rows(rows)
 }
 
+/// 仅供受控管理通路：跨 owner/scope 列出全部待办。
+///
+/// 该查询不过滤 `owner_key` / `scope_key`，返回全平台所有待办记录，
+/// 仅供管理通路的只读 API 使用；普通业务路径不得调用。
+pub(super) fn query_items_all_admin(conn: &Connection) -> Result<Vec<TodoItem>, TodoError> {
+    let mut stmt = conn
+        .prepare(
+            "SELECT id, user_id, scope_key, title, detail, raw_text,
+                    due_date, due_at, reminder_at, time_precision, recurrence_kind,
+                    recurrence_interval_days, recurrence_interval, recurrence_unit, status,
+                    created_at, updated_at, completed_at, cancelled_at
+             FROM todos
+             ORDER BY created_at DESC, id DESC",
+        )
+        .map_err(TodoError::from_sql)?;
+    let rows = stmt
+        .query_map([], todo_item_from_row)
+        .map_err(TodoError::from_sql)?;
+    collect_rows(rows)
+}
+
 /// 查询 pending 且 scope_key 是私聊归属的 (owner_key, scope_key) 配对，
 /// 供 reminder 聚合 owner 与私聊目标的对应关系。
 pub(super) fn query_private_pending_owner_scopes(

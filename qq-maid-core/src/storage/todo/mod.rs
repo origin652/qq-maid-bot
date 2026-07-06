@@ -41,7 +41,7 @@ use self::id::{
 };
 use normalize::normalize_draft;
 use query::{
-    get_by_id_status_unlocked, get_by_id_unlocked, query_items,
+    get_by_id_status_unlocked, get_by_id_unlocked, query_items, query_items_all_admin,
     query_items_by_owner_scopes_and_status, query_items_by_status,
     query_private_pending_owner_scopes,
 };
@@ -470,6 +470,18 @@ impl TodoStore {
         let conn = self.connection()?;
         let mut items = query_items_by_status(&conn, owner, TodoStatus::Pending)?;
         sort_todos(&mut items);
+        Ok(items)
+    }
+
+    /// 仅供受控管理通路：跨 owner/scope 列出全部待办。
+    ///
+    /// 不过滤 `owner_key` / `scope_key`，返回全平台所有待办记录。
+    /// 仅用于管理员 Token 鉴权后的只读管理 API；普通业务路径不得调用，
+    /// 以免破坏原 owner 隔离设计。
+    pub fn list_all_admin(&self) -> Result<Vec<TodoItem>, TodoError> {
+        let conn = self.connection()?;
+        let mut items = query_items_all_admin(&conn)?;
+        sort_todos_by_created_desc(&mut items);
         Ok(items)
     }
 

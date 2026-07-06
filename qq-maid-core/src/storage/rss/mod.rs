@@ -352,6 +352,27 @@ impl RssStore {
         collect_rows(rows)
     }
 
+    /// 仅供受控管理通路：跨 scope 列出全部 RSS 订阅。
+    ///
+    /// 不过滤 `scope_key`，也不要求 `enabled = 1`，返回全平台所有订阅记录。
+    /// 仅用于管理员 Token 鉴权后的只读管理 API；普通业务路径不得调用。
+    pub fn list_all_admin(&self) -> Result<Vec<RssSubscription>, RssStoreError> {
+        let conn = self.connection()?;
+        let mut stmt = conn
+            .prepare(
+                "SELECT id, target_type, target_id, scope_key, url, title, enabled,
+                        created_at, last_checked_at, last_success_at, last_error,
+                        consecutive_failures, initialized
+                 FROM rss_subscriptions
+                 ORDER BY created_at DESC, id DESC",
+            )
+            .map_err(RssStoreError::from_sql)?;
+        let rows = stmt
+            .query_map([], subscription_from_row)
+            .map_err(RssStoreError::from_sql)?;
+        collect_rows(rows)
+    }
+
     pub fn get(&self, id: &str) -> Result<Option<RssSubscription>, RssStoreError> {
         let conn = self.connection()?;
         self.get_unlocked(&conn, id)

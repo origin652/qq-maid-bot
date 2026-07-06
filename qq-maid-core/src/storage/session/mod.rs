@@ -236,6 +236,29 @@ pub struct SessionMeta {
     pub account_id: Option<String>,
 }
 
+/// 仅供受控管理通路的会话元数据快照。
+///
+/// 只包含会话表元数据与消息条数计数，不携带消息正文、`state_json`、
+/// `pending_operation_json`、`last_todo_query_json`、`last_memory_query_json`
+/// 或 `extra_json`，避免管理通路返回聊天正文或会话内部状态快照。
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+pub struct SessionAdminSummary {
+    pub session_id: String,
+    pub scope: String,
+    pub scope_key: String,
+    pub user_id: Option<String>,
+    pub group_id: Option<String>,
+    pub guild_id: Option<String>,
+    pub channel_id: Option<String>,
+    pub platform: String,
+    pub created_at: String,
+    pub updated_at: String,
+    pub title: String,
+    pub summary: String,
+    /// 该会话已存消息条数，来自 `session_messages` 计数；不含正文。
+    pub message_count: i64,
+}
+
 /// 会话存储器，基于项目通用 SQLite 连接实现。
 ///
 /// 数据库连接由应用启动时统一打开并执行 migration；SessionStore 不再读取
@@ -368,6 +391,49 @@ impl SessionStore {
             sessions.push(session);
         }
         Ok(sessions)
+    }
+
+    /// 仅供受控管理通路：跨 scope 列出全部会话的元数据快照。
+    ///
+    /// 返回 `SessionAdminSummary`，不包含消息正文或 `state_json` 等会话内部状态，
+    /// 遵守管理通路「不返回聊天正文」的脱敏约束。仅用于管理员 Token 鉴权后的只读
+    /// 管理 API；普通业务路径不得调用。
+    pub fn list_all_admin(&self) -> Result<Vec<SessionAdminSummary>, SessionError> {
+        let conn = self.connection()?;
+        let mut stmt = conn
+            .prepare(
+                "SELECT s.session_id, s.scope, s.scope_key, s.user_id, s.group_id,
+                        s.guild_id, s.channel_id, s.platform, s.created_at, s.updated_at,
+                        s.title, s.summary,
+                        COALESCE((
+                            SELECT COUNT(*) FROM session_messages m
+                            WHERE m.session_id = s.session_id
+                        ), 0) AS message_count
+                 FROM sessions s
+                 ORDER BY s.updated_at DESC, s.session_id DESC",
+            )
+            .map_err(SessionError::from_sql)?;
+        let rows = stmt
+            .query_map([], |row| {
+                Ok(SessionAdminSummary {
+                    session_id: row.get(0)?,
+                    scope: row.get(1)?,
+                    scope_key: row.get(2)?,
+                    user_id: row.get(3)?,
+                    group_id: row.get(4)?,
+                    guild_id: row.get(5)?,
+                    channel_id: row.get(6)?,
+                    platform: row.get(7)?,
+                    created_at: row.get(8)?,
+                    updated_at: row.get(9)?,
+                    title: row.get(10)?,
+                    summary: row.get(11)?,
+                    message_count: row.get(12)?,
+                })
+            })
+            .map_err(SessionError::from_sql)?;
+        rows.collect::<Result<Vec<_>, _>>()
+            .map_err(SessionError::from_sql)
     }
 
     /// 追加一次完整的用户-AI 对话交互到会话历史并保存。
