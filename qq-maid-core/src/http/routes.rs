@@ -123,6 +123,10 @@ pub fn build_router(state: AppState) -> Router {
                     .patch(management_not_implemented)
                     .delete(management_not_implemented),
             )
+            // 管理面板 SPA（自包含 HTML + CSS + JS 三件套，无外部 CDN 依赖）
+            .route("/console/admin", get(management_console_admin))
+            .route("/console/admin.css", get(management_console_admin_css))
+            .route("/console/admin.js", get(management_console_admin_js))
     } else {
         router
     };
@@ -248,6 +252,72 @@ async fn management_not_implemented() -> Response {
         })),
     )
         .into_response()
+}
+
+/// 管理面板 SPA 入口：服务自包含的 admin.html。
+///
+/// 页面本身只是静态 HTML（真正的安全边界在 API 的 Token 鉴权），
+/// 但仅在管理通路启用时才注册路由，避免暴露一个永远无法登录的空壳页。
+/// CSP 与 console_index 保持一致：default-src 'self'，无外部 CDN 依赖。
+async fn management_console_admin(State(state): State<AppState>, headers: HeaderMap) -> Response {
+    serve_admin_asset(
+        include_str!("../../../runtime/static/admin.html"),
+        "text/html; charset=utf-8",
+        &state,
+        &headers,
+    )
+}
+
+/// 管理面板样式表。
+async fn management_console_admin_css(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+) -> Response {
+    serve_admin_asset(
+        include_str!("../../../runtime/static/admin.css"),
+        "text/css; charset=utf-8",
+        &state,
+        &headers,
+    )
+}
+
+/// 管理面板脚本逻辑。
+async fn management_console_admin_js(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+) -> Response {
+    serve_admin_asset(
+        include_str!("../../../runtime/static/admin.js"),
+        "application/javascript; charset=utf-8",
+        &state,
+        &headers,
+    )
+}
+
+/// 管理面板静态资源的统一响应 helper：注入 CORS 与 CSP 头。
+/// CSP 允许 'self' 脚本/样式与 'unsafe-inline'（admin.html 内联的事件处理不受影响），
+/// 但禁止任何外部 CDN，确保面板在离线/内网环境也能加载。
+fn serve_admin_asset(
+    content: &str,
+    content_type: &str,
+    state: &AppState,
+    headers: &HeaderMap,
+) -> Response {
+    let mut response = with_console_cors(
+        Response::builder()
+            .header(header::CONTENT_TYPE, content_type)
+            .body(axum::body::Body::from(content.to_owned()))
+            .unwrap(),
+        state,
+        headers,
+    );
+    response.headers_mut().insert(
+        header::CONTENT_SECURITY_POLICY,
+        HeaderValue::from_static(
+            "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:;",
+        ),
+    );
+    response
 }
 
 /// 管理通路心跳：返回当前 Provider/Model，便于面板确认鉴权与上游状态。
@@ -1373,6 +1443,52 @@ mod tests {
             assert_eq!(status, axum::http::StatusCode::OK, "GET {path}");
             assert_eq!(json.get("ok").and_then(|v| v.as_bool()), Some(true));
             assert!(json.get("items").map(|v| v.is_array()).unwrap_or(false));
+        }
+        Ok(())
+    }
+
+    /// 管理面板 SPA 三件套在 Token 启用时可访问，未启用时不注册。
+    #[tokio::test]
+    async fn management_console_admin_assets() -> Result<(), Infallible> {
+        // 未启用时 → 404
+        let state = test_state();
+        assert!(state.config.admin_management_token.is_none());
+        for path in ["/console/admin", "/console/admin.css", "/console/admin.js"] {
+            let (status, _) =
+                request_raw_response_with_auth(state.clone(), "GET", path, None, None).await;
+            assert_eq!(
+                status,
+                axum::http::StatusCode::NOT_FOUND,
+                "{path} 未启用应 404"
+            );
+        }
+        // 启用时 → 200 + 正确 Content-Type
+        let mut state = test_state();
+        state.config.admin_management_token = Some("test-admin-token".to_owned());
+        let app = build_router(state);
+        for (path, expected_type) in [
+            ("/console/admin", "text/html"),
+            ("/console/admin.css", "text/css"),
+            ("/console/admin.js", "application/javascript"),
+        ] {
+            let resp = app
+                .clone()
+                .oneshot(
+                    axum::http::Request::builder()
+                        .method("GET")
+                        .uri(path)
+                        .body(axum::body::Body::empty())
+                        .unwrap(),
+                )
+                .await
+                .unwrap();
+            assert_eq!(resp.status(), axum::http::StatusCode::OK, "GET {path}");
+            let ct = resp
+                .headers()
+                .get(axum::http::header::CONTENT_TYPE)
+                .and_then(|v| v.to_str().ok())
+                .unwrap_or("");
+            assert!(ct.starts_with(expected_type), "{path} Content-Type={ct}");
         }
         Ok(())
     }
